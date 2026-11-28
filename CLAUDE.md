@@ -29,7 +29,8 @@
      `partials/post.html`、`partials/footer.html`、`shortcodes/game.html`、`shortcodes/game-gallery.html`）
    - 自定义样式：`static/css/custom.css`，通过 `params.yml` 的
      `injector.head_end` 引入
-   - 自定义脚本：`assets/js/`（现有 `search.js`、`fuse.basic.min.js`）
+   - 自定义脚本：`assets/js/`（现有 `search.js`、`fuse.basic.min.js`）；主题切换补丁在
+     `static/js/theme-switch.js`（绕过主题 1s 节流，切换时抑制重动画）
 2. **不要改 `hugo.toml` 的 `baseURL`**（已是正式地址）。
 3. 设计基调是**紫蓝色二次元但克制**：横幅 + 右侧栏 + 封面卡片，但特效只保留
    暗色模式、加载动画、卡片悬浮和目录。**不要**开启烟花、灵梦鼠标指针、Live2D、
@@ -74,7 +75,8 @@
 | `static/avatar/avatar.png` | 头像（透明线稿，512×512，细灰描边） |
 | `static/favicon.ico` | 标签页图标（16–256 多尺寸，透明；16/32 带 1px 描边） |
 | `data/covers.yml` | 文章卡片随机封面（占位 SVG） |
-| `static/css/custom.css` | 搜索页、手机端标题、深色强调色 |
+| `static/css/custom.css` | 搜索页、手机端标题、深色强调色、主题切换短过渡 |
+| `static/js/theme-switch.js` | 主题切换：只保留明/暗两态；绕过主题 1s 节流；切换时加 `theme-switching` 类，保留 140ms 背景过渡并跳过图片模糊动画 |
 | `layouts/search.html` + `assets/js/search.js` + `layouts/index.json` | 本地 Fuse.js 搜索 |
 | `layouts/404.html` | 自定义 404 页（页面不见了 / 回首页 / 搜索） |
 | `layouts/partials/post/game-review.html` | Galgame 作品卡 + 雷达评分 |

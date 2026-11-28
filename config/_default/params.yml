@@ -615,7 +615,7 @@ injector:
   head_begin: # Inject code snippet right after <head>
   head_end: '<link rel="stylesheet" href="/css/custom.css">'
   body_begin: # Inject code snippet right after <body>
-  body_end: # Inject code snippet right before </body>
+  body_end: '<script src="/js/theme-switch.js"></script>' # Inject code snippet right before </body>
   sidebar_begin: # Inject code snippet right after <aside>
   sidebar_end: # Inject code snippet right before </aside>
 

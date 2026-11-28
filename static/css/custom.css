@@ -8,6 +8,39 @@
     box-shadow: none;
 }
 
+/* 更清晰的太阳图标：替换 Font Awesome 小尺寸下像齿轮的太阳 */
+#nav-sun-btn:before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iNC42IiBmaWxsPSJibGFjayIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxLjh2Mi43TTEyIDE5LjV2Mi43TTEuOCAxMmgyLjdNMTkuNSAxMmgyLjdNNC44IDQuOGwxLjkgMS45TTE3LjMgMTcuM2wxLjkgMS45TTE5LjIgNC44bC0xLjkgMS45TTYuNyAxNy4zbC0xLjkgMS45Ii8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
+    mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iNC42IiBmaWxsPSJibGFjayIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxLjh2Mi43TTEyIDE5LjV2Mi43TTEuOCAxMmgyLjdNMTkuNSAxMmgyLjdNNC44IDQuOGwxLjkgMS45TTE3LjMgMTcuM2wxLjkgMS45TTE5LjIgNC44bC0xLjkgMS45TTYuNyAxNy4zbC0xLjkgMS45Ii8+PC9nPjwvc3ZnPg==") center / contain no-repeat;
+}
+
+/* 主题切换：只保留 140ms 背景色过渡，避免整页颜色/滤镜过渡在无 GPU 时掉帧 */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition-property: background-color !important;
+    transition-duration: 140ms !important;
+    transition-timing-function: ease-out !important;
+    transition-delay: 0s !important;
+}
+
+html.theme-switching img {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* 暗色下图片载入的 0.8s 模糊动画在软件渲染下成本高，直接关闭 */
+[data-theme="dark"] img.lazyloaded {
+    animation: none !important;
+}
+
 /* 站内搜索页 */
 .search-page {
     padding: 8px 36px 56px;

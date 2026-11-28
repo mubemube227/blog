@@ -115,7 +115,8 @@ hugo --gc --minify
 | `static/avatar/avatar.png` | 头像（透明线稿，512×512，细灰描边） |
 | `static/favicon.ico` | 浏览器标签页图标（16–256 多尺寸，透明；16/32 带 1px 描边） |
 | `data/covers.yml` | 文章卡片随机封面 |
-| `static/css/custom.css` | 自定义样式（搜索页、手机端标题、深色强调色） |
+| `static/css/custom.css` | 自定义样式（搜索页、手机端标题、深色强调色、主题切换短过渡） |
+| `static/js/theme-switch.js` | 主题切换补丁：只保留明/暗两态，去掉 1s 点击节流，切换时跳过图片模糊动画 |
 | `layouts/search.html`、`assets/js/search.js`、`layouts/index.json` | 站内本地搜索（Fuse.js） |
 | `layouts/404.html` | 自定义 404 页 |
 | `layouts/partials/post/game-review.html`、`layouts/partials/post/game-radar.html`、`layouts/partials/post/game-review-list.html`、`layouts/shortcodes/game.html`、`layouts/shortcodes/game-gallery.html` | Galgame 作品卡、顶部列表、分段插卡、雷达图与正文图组件 |
