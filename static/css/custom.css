@@ -1373,3 +1373,429 @@ body:has(.game-review-article) #header::after {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
+/* ============================================================
+   首页视觉：纸页深海（V4）
+   V2 的整页渐变插画背景 + V1 的白纸文章卡
+   ============================================================ */
+
+/* ============================================================
+   V4 纸页深海 / Paper in Deep
+   V2 的整页渐变背景 + V1 的纸面文章卡。
+   上部是压暗/提亮的插画海面，向下渐隐进纸色；站名置顶。
+   列表回到白纸卡：1px 细边、3px 圆角、无阴影、宋体标题。
+   ============================================================ */
+
+body:has(#main > .post-wrapper) {
+  --v4-paper: #f4f8fc;
+  --v4-ink: #16273c;
+  --v4-muted: #5b7187;
+  --v4-line: #d7e4f0;
+  --v4-accent: #2475b8;
+  --v4-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+
+  --color-background: var(--v4-paper);
+  --color-wrap: #ffffff;
+  --color-default: var(--v4-ink);
+  --color-border: var(--v4-line);
+  --color-link: var(--v4-accent);
+  --color-header-background: rgba(252, 253, 255, 0.88);
+  --color-footer-background: transparent;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --color-meta-shadow: transparent;
+  --color-hover-shadow: transparent;
+
+  --red-0: #16273c;
+  --red-1: #2475b8;
+  --red-2: #2f6f9d;
+  --red-3: #9cc1da;
+  --red-4: #cfe3f1;
+  --red-5: #e4eff8;
+  --red-5-5: #edf5fb;
+  --red-6: #f4f8fc;
+  --color-red-6-shadow: rgba(36, 117, 184, 0.24);
+  --color-red-3-shadow: rgba(36, 117, 184, 0.14);
+
+  background-color: var(--v4-paper);
+}
+
+body:has(#main > .post-wrapper) #wrap {
+  background: transparent;
+}
+
+/* 固定背景层：滚动时渐变始终覆盖整屏，不会露出原图 */
+body:has(#main > .post-wrapper) #wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72vh;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--v4-paper);
+  background-image:
+    linear-gradient(180deg, rgba(244, 248, 252, 0) 0%, rgba(244, 248, 252, 0.02) 45%, rgba(244, 248, 252, 0.22) 70%, rgba(244, 248, 252, 0.64) 88%, #f4f8fc 100%),
+    url("/images/home/hero.webp");
+  background-position: center top, 52% 18%;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* ---------- 页头：交给整页背景 ---------- */
+
+body:has(#main > .post-wrapper) #header {
+  height: 62vh;
+  min-height: 430px;
+  background: transparent;
+}
+
+body:has(#main > .post-wrapper) #header > img,
+body:has(#main > .post-wrapper) #header > picture {
+  display: none;
+}
+
+body:has(#main > .post-wrapper) #header-title {
+  top: 84%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+body:has(#main > .post-wrapper) #logo h1 {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  transform: none;
+  color: #ffffff;
+  text-shadow:
+    0 2px 26px rgba(4, 16, 30, 0.72),
+    0 0 6px rgba(4, 16, 30, 0.35);
+}
+
+body:has(#main > .post-wrapper) #header-nav {
+  background: rgba(252, 253, 255, 0.84);
+  border-bottom: 1px solid rgba(20, 42, 68, 0.08);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body:has(#main > .post-wrapper) .main-nav-link,
+body:has(#main > .post-wrapper) .main-nav-icon,
+body:has(#main > .post-wrapper) .main-nav-link-wrap {
+  color: var(--v4-ink);
+}
+
+/* ---------- 列表：V1 的纸面卡 ---------- */
+
+body:has(#main > .post-wrapper) #content {
+  max-width: 1180px;
+  padding-top: 10px;
+}
+
+body:has(#main > .post-wrapper) .post-wrap {
+  height: 236px;
+  border: 1px solid rgba(120, 156, 190, 0.16);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.42);
+  overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+body:has(#main > .post-wrapper) .post-wrap::after {
+  display: none;
+}
+
+body:has(#main > .post-wrapper) .post-wrap:hover {
+  border-color: rgba(36, 117, 184, 0.3);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+body:has(#main > .post-wrapper) .post-wrapper {
+  border-radius: 3px;
+}
+
+body:has(#main > .post-wrapper) .post-wrapper .aos-animate:hover {
+  box-shadow: none;
+}
+
+body:has(#main > .post-wrapper) .post-wrapper:hover {
+  transform: none;
+}
+
+body:has(#main > .post-wrapper) .post-wrapper:hover img {
+  transform: none;
+}
+
+body:has(#main > .post-wrapper) .post-link {
+  z-index: 2;
+}
+
+body:has(#main > .post-wrapper) .post-cover {
+  position: relative;
+  inset: auto;
+  width: 38%;
+  height: auto;
+  min-height: 0;
+  background: #ffffff;
+}
+
+body:has(#main > .post-wrapper) .post-cover.left,
+body:has(#main > .post-wrapper) .post-cover.right {
+  border-radius: 0;
+  -webkit-clip-path: none;
+  clip-path: none;
+}
+
+body:has(#main > .post-wrapper) .post-cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+  transition: none;
+}
+
+body:has(#main > .post-wrapper) .post-info {
+  position: static;
+  z-index: auto;
+  height: 100%;
+  padding: 24px 26px;
+  display: block;
+  box-sizing: border-box;
+}
+
+body:has(#main > .post-wrapper) .post-meta {
+  position: static;
+  margin: 4px 0;
+  justify-content: flex-end;
+}
+
+body:has(#main > .post-wrapper) .post-meta span {
+  color: var(--v4-muted);
+  font-size: 13px;
+}
+
+body:has(#main > .post-wrapper) .post-title {
+  padding: 14px 0 10px;
+  font-family: var(--v4-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--v4-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body:has(#main > .post-wrapper) .post-article {
+  color: var(--v4-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* ---------- 侧栏：V1 纸卡 ---------- */
+
+body:has(#main > .post-wrapper) .sidebar-wrap {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(120, 156, 190, 0.14);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+body:has(#main > .post-wrapper) .sidebar-author-name {
+  color: var(--v4-ink);
+  font-family: var(--v4-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+body:has(#main > .post-wrapper) .sidebar-description,
+body:has(#main > .post-wrapper) .sidebar-state {
+  color: var(--v4-muted);
+}
+
+body:has(#main > .post-wrapper) .sidebar-state {
+  border-color: var(--v4-line);
+}
+
+body:has(#main > .post-wrapper) .sidebar-state-number {
+  color: var(--v4-accent);
+}
+
+body:has(#main > .post-wrapper) .widget-title {
+  color: var(--v4-ink);
+  font-family: var(--v4-display);
+}
+
+/* ---------- 暗色：深海纸页 ---------- */
+
+[data-theme="dark"] body:has(#main > .post-wrapper) {
+  --v4-paper: #0e1826;
+  --v4-ink: #dbe8f6;
+  --v4-muted: #8ea5bb;
+  --v4-line: #21344a;
+  --v4-accent: #63b4ee;
+
+  --color-background: #0e1826;
+  --color-wrap: #132033;
+  --color-default: #dbe8f6;
+  --color-border: #21344a;
+  --color-link: #63b4ee;
+  --color-header-background: rgba(10, 18, 30, 0.78);
+  --color-footer-background: transparent;
+  --red-0: #dbe8f6;
+  --red-1: #63b4ee;
+  --red-2: #4f9fd0;
+  --red-3: #2c5a78;
+  --red-4: #1c3a50;
+  --red-5: #12293c;
+  --red-5-5: #0e2234;
+  --red-6: #0a1a2a;
+
+  background-color: #0e1826;
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) #wrap {
+  background: transparent;
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) #wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72vh;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #0e1826;
+  background-image:
+    linear-gradient(180deg, rgba(4, 12, 22, 0.18) 0%, rgba(4, 12, 22, 0.32) 45%, rgba(6, 16, 28, 0.62) 72%, rgba(14, 24, 38, 0.92) 90%, #0e1826 100%),
+    url("/images/home/hero.webp");
+  background-position: center top, 52% 18%;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) #header-nav {
+  background: rgba(10, 18, 30, 0.78);
+  border-bottom-color: rgba(110, 180, 235, 0.16);
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) .main-nav-link,
+[data-theme="dark"] body:has(#main > .post-wrapper) .main-nav-icon,
+[data-theme="dark"] body:has(#main > .post-wrapper) .main-nav-link-wrap {
+  color: #cfe4f5;
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) .post-wrap {
+  background: rgba(12, 24, 40, 0.4);
+  border-color: rgba(110, 180, 235, 0.14);
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) .post-wrap:hover {
+  background: rgba(16, 32, 52, 0.54);
+  border-color: rgba(102, 189, 242, 0.32);
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) .post-title {
+  color: #e6f0fa;
+}
+
+[data-theme="dark"] body:has(#main > .post-wrapper) .sidebar-wrap {
+  background: rgba(12, 24, 40, 0.36);
+  border-color: rgba(110, 180, 235, 0.12);
+}
+
+/* ---------- 移动端 ---------- */
+
+@media (max-width: 767px) {
+  body:has(#main > .post-wrapper) #wrap::before {
+    height: 66vh;
+    background-position: center top, 46% 12%;
+    background-size: cover, cover;
+  }
+
+  [data-theme="dark"] body:has(#main > .post-wrapper) #wrap::before {
+    height: 66vh;
+    background-position: center top, 46% 12%;
+    background-size: cover, cover;
+  }
+
+  body:has(#main > .post-wrapper) #header {
+    height: 56vh;
+    min-height: 370px;
+  }
+
+  body:has(#main > .post-wrapper) #header-title {
+    top: 86%;
+  }
+
+  body:has(#main > .post-wrapper) #logo h1 {
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+
+  body:has(#main > .post-wrapper) #content {
+    padding-top: 18px;
+  }
+
+  body:has(#main > .post-wrapper) .post-wrap {
+    height: 392px;
+    margin-bottom: 18px;
+  }
+
+  body:has(#main > .post-wrapper) .post-cover {
+    position: relative;
+    width: 100%;
+    height: 46%;
+  }
+
+  body:has(#main > .post-wrapper) .post-info {
+    padding: 18px 20px;
+  }
+
+  body:has(#main > .post-wrapper) .post-meta {
+    justify-content: flex-end;
+  }
+
+  body:has(#main > .post-wrapper) .post-title {
+    padding: 8px 0 6px;
+    font-size: 21px;
+  }
+}
+
+/* ---------- 桌面/平板：宽幅背景图左右满宽 ---------- */
+
+@media (min-width: 768px) {
+  body:has(#main > .post-wrapper) #wrap::before {
+    /* 完整图片；单一纸色纵向渐变覆盖图底约 28%，同一水平线颜色一致 */
+    height: calc(100vw / 2.0222);
+    background-image:
+      linear-gradient(180deg, rgba(244, 248, 252, 0) 0%, rgba(244, 248, 252, 0) 72%, rgba(244, 248, 252, 0.25) 80%, rgba(244, 248, 252, 0.58) 88%, rgba(244, 248, 252, 0.82) 94%, #f4f8fc calc(100% - 2px), #f4f8fc 100%),
+      url("/images/home/hero-wide.webp");
+    background-position: center top, center top;
+    background-size: 100% 100%, 100vw auto;
+    background-repeat: no-repeat, no-repeat;
+  }
+
+  [data-theme="dark"] body:has(#main > .post-wrapper) #wrap::before {
+    height: calc(100vw / 2.0222);
+    background-image:
+      linear-gradient(180deg, rgba(4, 12, 22, 0.18) 0%, rgba(4, 12, 22, 0.22) 72%, rgba(4, 12, 22, 0.4) 80%, rgba(6, 16, 28, 0.68) 88%, rgba(14, 24, 38, 0.88) 94%, #0e1826 calc(100% - 2px), #0e1826 100%),
+      url("/images/home/hero-wide.webp");
+    background-position: center top, center top;
+    background-size: 100% 100%, 100vw auto;
+    background-repeat: no-repeat, no-repeat;
+  }
+}

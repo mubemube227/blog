@@ -35,7 +35,7 @@ description: "纯主观评价"
 # 如需打字机副标题，恢复 subtitle map 并开启 typing.enable（默认配置见 themes/reimu/config/_default/params.yml）
 subtitle: ""
 
-banner: "images/banner.svg"
+banner: "images/home/hero.webp"
 # You can also write it in the form of the following url
 # banner: "https://example.com"
 
