@@ -6,6 +6,11 @@
 /* 头像恢复主题的圆形裁切，只去掉紫色光晕 */
 .sidebar-author img {
     box-shadow: none;
+    filter: brightness(1.06);
+}
+
+[data-theme="dark"] .sidebar-author img {
+    filter: brightness(0.95);
 }
 
 /* 更清晰的太阳图标：替换 Font Awesome 小尺寸下像齿轮的太阳 */
