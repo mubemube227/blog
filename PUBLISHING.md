@@ -19,6 +19,7 @@
 D:\MDzz\AI\boke\articles\<中文名>\
   index.md          # 正文 + frontmatter；模板来自 archetypes/posts
   配图/           # 最终 WebP；只有这个目录和 index.md 会复制进 bundle
+  bgm.mp3           # 可选：文章背景音乐，也可用任意单个 mp3 文件名；发布时统一复制为 static/audio/<slug>/bgm.mp3
   候选/       # 候选原图 + candidates.md + selected.md
   超分/         # Real-CUGAN 2x PNG
   原图/        # 选中的原始图备份
@@ -136,6 +137,22 @@ cp "D:/MDzz/AI/boke/articles/<中文名>/配图/"*.webp "content/posts/<slug>/im
 
 只清理由 workspace 复制的 bundle，不要删 workspace。之后每改一次 workspace，都重新执行这段再预览。
 
+如果 workspace 根目录有 mp3（文件名不限，建议 `bgm.mp3`），同时复制到站点静态目录（不放进 bundle）。只认根目录、且要求只有一个；有多个时先确认用哪个：
+
+```bash
+shopt -s nullglob
+BGM_DIR="D:/MDzz/AI/boke/articles/<中文名>"
+BGMS=("$BGM_DIR"/*.mp3)
+if [ ${#BGMS[@]} -eq 1 ]; then
+  mkdir -p "static/audio/<slug>"
+  cp "${BGMS[0]}" "static/audio/<slug>/bgm.mp3"
+elif [ ${#BGMS[@]} -gt 1 ]; then
+  echo "workspace 根目录有多个 mp3，请先只保留要用的那个（或命名为 bgm.mp3）"
+fi
+```
+
+复制后统一叫 `static/audio/<slug>/bgm.mp3`；模板只在它存在时渲染唱片。没有 mp3 的文章不显示唱片，不要再用 `bgm.wav` 占位（会误播测试音）。
+
 启动预览：
 
 - Claude 桌面端：`preview_start` 启动 `hugo-reimu`（端口 1313）。
@@ -179,11 +196,12 @@ export PATH="/d/MDzz/AI/boke/blog/.tmp-sass/dart-sass:$PATH"
 ```bash
 cd /d/MDzz/AI/boke/blog
 git add content/posts/<slug>
+git add static/audio/<slug>   # 有 bgm 时
 git commit -m "新文章：<标题>"
 git push origin main
 ```
 
-- **只提交 `content/posts/<slug>`**，不要 `git add .`；共享 checkout 里可能有博主未提交的其他改动。
+- **只提交 `content/posts/<slug>`；有背景音乐时再加 `static/audio/<slug>`**，不要 `git add .`；共享 checkout 里可能有博主未提交的其他改动。
 - workspace、候选图、2x PNG、原始图、截图都不提交。
 - 修改旧文章时按旧结构提交 `content/posts/<slug>.md` + `static/images/games/<slug>/`。
 - 不要提交 `.tmp-*`、`scripts-tmp/`、`public/`（已在 `.gitignore`）。
@@ -261,6 +279,7 @@ git push origin main
 - [ ] `workspace/配图/` 只有 WebP；bundle 里只有 `index.md` + `images/*.webp`
 - [ ] `workspace/超分/` 每张都是原图 ×2；`原图/` 有选中原图备份
 - [ ] 四张截图：1280 亮、1280 暗、1024、390；无溢出、无错位
+- [ ] 有 bgm 时：workspace 根目录只有一个 mp3，且已复制为 `static/audio/<slug>/bgm.mp3`
 - [ ] `hugo --gc --minify --cleanDestinationDir --buildDrafts` 无 ERROR、无缺字段 warning
 - [ ] 发布前改成 `draft: false`、`date` = 发布日，再跑一次不带 `--buildDrafts` 的构建
 - [ ] 博主已确认内容和版式

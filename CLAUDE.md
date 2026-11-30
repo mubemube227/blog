@@ -168,6 +168,14 @@
   `content/posts/<slug>/`。发布流程见 `PUBLISHING.md`。
 - 配图来源、候选表与超分方案见 `IMAGE-SOURCING.md`。
 
+## 文章背景音乐（黑胶唱片）
+
+- 文章页右上角小唱片：`layouts/partials/post/bgm.html`，由 `layouts/partials/article.html` 引入；样式在 `static/css/custom.css` 的「文章页黑胶唱片」，脚本 `static/js/bgm-player.js`。
+- 字段：`bgm: {src, title, artist}`；没有 `bgm` 不显示。`title` 缺省用文章标题，`artist` 可空。
+- 音频：workspace 根目录的 mp3（文件名不限，建议 `bgm.mp3`；只认一个）发布时复制为 `static/audio/<slug>/bgm.mp3`。模板只在 `static/audio/<slug>/bgm.mp3` 存在时渲染唱片；没有 mp3 不显示，不再用 `bgm.wav` 占位。发布/提交见 `PUBLISHING.md` 第 7、9 步。
+- 行为：打开文章后自动预加载（不自动播放）；空闲时唱片左侧提示「点击播放音乐」，首次点击后显示曲名/作者；点击播放/暂停（默认音量 15%）；加载、缓冲、失败都有明确状态；滚出视口后停靠（桌面右下、手机左下）。
+- 不改主题；不要改用主题自带的 APlayer/Meting（当前关闭，且依赖 PJAX）。
+
 ## 搜索
 
 - 使用本地 Fuse.js，不依赖 Algolia。

@@ -1,0 +1,44 @@
+{{- with .Params.bgm -}}
+  {{- $bgm := . -}}
+  {{- $slug := path.Base $.RelPermalink -}}
+  {{- $mp3 := printf "static/audio/%s/bgm.mp3" $slug -}}
+  {{- if os.FileExists $mp3 -}}
+    {{- $src := printf "/audio/%s/bgm.mp3" $slug -}}
+    {{- $title := $bgm.title | default $.Title -}}
+    {{- $artist := $bgm.artist | default "" -}}
+    <div class="article-bgm" data-bgm data-title="{{ $title }}" data-artist="{{ $artist }}">
+      <button
+        class="bgm-disc bgm-disc--inline"
+        type="button"
+        data-bgm-toggle
+        aria-label="播放《{{ $title }}》"
+        aria-pressed="false"
+        aria-busy="false"
+      >
+        <span class="bgm-disc__vinyl" aria-hidden="true">
+          <span class="bgm-disc__label">
+            <svg class="bgm-disc__note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <circle cx="7.5" cy="17" r="2.5"></circle>
+              <rect x="8.8" y="5.5" width="1.6" height="11.5" rx=".8"></rect>
+              <path d="M10.4 5.6 17.5 3.8v2.6l-7.1 1.8z"></path>
+            </svg>
+          </span>
+        </span>
+        <svg class="bgm-ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle class="bgm-ring__track" cx="24" cy="24" r="22"></circle>
+          <circle class="bgm-ring__value" cx="24" cy="24" r="22"></circle>
+        </svg>
+      </button>
+      <span class="bgm-hint" data-bgm-hint aria-hidden="true">点击播放音乐</span>
+      <span class="bgm-status" data-bgm-status role="status" aria-live="polite"></span>
+      <span class="bgm-info" data-bgm-info aria-hidden="true">
+        <span class="bgm-info__title">{{ $title }}</span>
+        {{- with $artist -}}
+          <span class="bgm-info__artist">{{ . }}</span>
+        {{- end -}}
+      </span>
+      <audio data-bgm-audio preload="none" loop src="{{ $src | relURL }}" hidden></audio>
+    </div>
+    <script src="/js/bgm-player.js" defer></script>
+  {{- end -}}
+{{- end -}}

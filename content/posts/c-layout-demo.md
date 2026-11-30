@@ -5,6 +5,8 @@ draft: true
 categories: ["Galgame"]
 cover: "/images/games/yosuga-no-sora/cover.webp"
 description: "仅用于预览 C 版式：卡片标题即该作品段落的小标题。"
+bgm:
+  src: /audio/c-layout-demo/bgm.wav
 toc: false
 review_layout: sections
 games:

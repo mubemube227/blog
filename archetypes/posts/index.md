@@ -4,6 +4,11 @@ date: {{ .Date }}
 draft: true
 categories: ["Galgame"]
 description: ""
+# 背景音乐（可选）：把 mp3 放在 workspace 根目录（建议命名 bgm.mp3），发布时复制为 static/audio/<slug>/bgm.mp3；没有 mp3 不显示唱片
+# bgm:
+#   src: /audio/<slug>/bgm.mp3
+#   title: "曲名"
+#   artist: "作者"
 cover: cover.webp
 toc: false
 # 版式：A 单作品 / B 多作品置顶 → 保持 top；C 多作品分段 → 改成 sections
