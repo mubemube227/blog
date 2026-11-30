@@ -5,6 +5,7 @@
 细节分工：
 
 - 版式、字段、组件：`README.md` 的「Galgame 评测组件」。
+- 背景音乐：`CLAUDE.md` 的「文章背景音乐」；每篇文章必须有且只有一首 BGM。
 - 找图渠道、候选表、超分：`IMAGE-SOURCING.md`。
 - 项目规则、不能改的东西：`CLAUDE.md`。
 
@@ -19,7 +20,7 @@
 D:\MDzz\AI\boke\articles\<中文名>\
   index.md          # 正文 + frontmatter；模板来自 archetypes/posts
   配图/           # 最终 WebP；只有这个目录和 index.md 会复制进 bundle
-  bgm.mp3           # 可选：文章背景音乐，也可用任意单个 mp3 文件名；发布时统一复制为 static/audio/<slug>/bgm.mp3
+  bgm.mp3           # 必填：文章背景音乐（每篇一首）；也可用任意单个 mp3 文件名，发布时统一复制为 static/audio/<slug>/bgm.mp3
   候选/       # 候选原图 + candidates.md + selected.md
   超分/         # Real-CUGAN 2x PNG
   原图/        # 选中的原始图备份
@@ -32,11 +33,11 @@ D:\MDzz\AI\boke\articles\<中文名>\
 
 ### 1. 接素材
 
-需要：标题、作品名、版式（A/B/C）、正文、作品数据（原名、社团、发售日、总分、四项雷达、标签）。
+需要：标题、作品名、版式（A/B/C）、正文、作品数据（原名、社团、发售日、总分、四项雷达、标签）、BGM（mp3 + 曲名/作者；每篇一首）。
 
 分工：会话查原名 / 社团 / 发售日（官方站、VNDB 等）并填入；博主给评分、雷达、标签；`description` 由会话按正文起草，博主确认。
 
-完成：标题、作品、版式明确；slug 已和博主确认。
+完成：标题、作品、版式明确；slug 已和博主确认；BGM 曲名/作者已确认（mp3 可稍后放入，发布前必须补齐）。
 
 ### 2. 建 workspace
 
@@ -53,9 +54,9 @@ mv "content/posts/<slug>" "/d/MDzz/AI/boke/articles/<中文名>"
 
 ### 3. 写正文、补数据
 
-博主在 `workspace/index.md` 写正文；会话补事实字段、`description`、`id`，并把 C 版式的 `<!-- game: 作品名 -->` 与 `games[].id` 对齐。图片先不用处理。
+博主在 `workspace/index.md` 写正文；会话补事实字段、`description`、`id`，并把 C 版式的 `<!-- game: 作品名 -->` 与 `games[].id` 对齐。BGM：`bgm.title` / `bgm.artist` 必须填，mp3 放 workspace 根目录（只放一个，建议 `bgm.mp3`）。图片先不用处理。
 
-完成：正文、版式、作品数据齐全；`score` 和 `radar` 是 0–10 的数字；C 版式每段都有对应 id。
+完成：正文、版式、作品数据齐全；`score` 和 `radar` 是 0–10 的数字；C 版式每段都有对应 id；BGM 字段已填、mp3 已就位。
 
 ### 4. 找图、选图
 
@@ -137,7 +138,7 @@ cp "D:/MDzz/AI/boke/articles/<中文名>/配图/"*.webp "content/posts/<slug>/im
 
 只清理由 workspace 复制的 bundle，不要删 workspace。之后每改一次 workspace，都重新执行这段再预览。
 
-如果 workspace 根目录有 mp3（文件名不限，建议 `bgm.mp3`），同时复制到站点静态目录（不放进 bundle）。只认根目录、且要求只有一个；有多个时先确认用哪个：
+每篇文章必须有且只有一首 BGM。workspace 根目录必须有一个 mp3（文件名不限，建议 `bgm.mp3`），复制到站点静态目录（不放进 bundle）；有多个时先确认用哪个，没有 mp3 时停止发布并让博主补齐：
 
 ```bash
 shopt -s nullglob
@@ -148,10 +149,13 @@ if [ ${#BGMS[@]} -eq 1 ]; then
   cp "${BGMS[0]}" "static/audio/<slug>/bgm.mp3"
 elif [ ${#BGMS[@]} -gt 1 ]; then
   echo "workspace 根目录有多个 mp3，请先只保留要用的那个（或命名为 bgm.mp3）"
+else
+  echo "缺少 BGM：workspace 根目录必须有一个 mp3（建议 bgm.mp3）；补齐后再发布"
+  exit 1
 fi
 ```
 
-复制后统一叫 `static/audio/<slug>/bgm.mp3`；模板只在它存在时渲染唱片。没有 mp3 的文章不显示唱片，不要再用 `bgm.wav` 占位（会误播测试音）。
+复制后统一叫 `static/audio/<slug>/bgm.mp3`；模板只在它存在时渲染唱片。每篇发布文章都必须完成这一步；没有 mp3 就停止，不要用 `bgm.wav` 占位（会误播测试音）。
 
 启动预览：
 
@@ -165,9 +169,9 @@ fi
 3. 1024（作品卡从桌面切平板布局的断点）
 4. 390（手机）
 
-检查：A/B/C 卡片布局、图片加载、雷达数值、C 版式锚点、手机无横向滚动、暗色可读。
+检查：A/B/C 卡片布局、图片加载、雷达数值、C 版式锚点、手机无横向滚动、暗色可读、BGM 唱片显示且可播放（曲名/作者正确）。
 
-完成：bundle 里只有 `index.md` + `images/*.webp`；四张截图在 workspace；博主已确认页面。
+完成：bundle 里只有 `index.md` + `images/*.webp`；BGM 已复制到 `static/audio/<slug>/bgm.mp3` 且预览可播放；四张截图在 workspace；博主已确认页面。
 
 ### 8. 构建校验
 
@@ -196,17 +200,17 @@ export PATH="/d/MDzz/AI/boke/blog/.tmp-sass/dart-sass:$PATH"
 ```bash
 cd /d/MDzz/AI/boke/blog
 git add content/posts/<slug>
-git add static/audio/<slug>   # 有 bgm 时
+git add static/audio/<slug>   # 每篇文章必带 BGM
 git commit -m "新文章：<标题>"
 git push origin main
 ```
 
-- **只提交 `content/posts/<slug>`；有背景音乐时再加 `static/audio/<slug>`**，不要 `git add .`；共享 checkout 里可能有博主未提交的其他改动。
+- **只提交 `content/posts/<slug>` + `static/audio/<slug>`（每篇文章必有 BGM）**，不要 `git add .`；共享 checkout 里可能有博主未提交的其他改动。
 - workspace、候选图、2x PNG、原始图、截图都不提交。
 - 修改旧文章时按旧结构提交 `content/posts/<slug>.md` + `static/images/games/<slug>/`。
 - 不要提交 `.tmp-*`、`scripts-tmp/`、`public/`（已在 `.gitignore`）。
 
-完成：Cloudflare Pages 构建完成；打开 `https://blog-7as.pages.dev/posts/<slug>/` 复查文章、图片、卡片和手机端。
+完成：Cloudflare Pages 构建完成；打开 `https://blog-7as.pages.dev/posts/<slug>/` 复查文章、图片、卡片、手机端和 BGM 播放。
 
 ## 版式与字段
 
@@ -218,6 +222,13 @@ git push origin main
 - `score`、`radar` 四项必须是 0–10 的数字；不确定就注释掉或删掉，不要写「待定」等中文，否则构建会报错。
 - 页面顶层 `cover` 只做头图；每个 `games[].cover` 只做作品卡封面。
 - 图片路径统一写 `/posts/<slug>/images/<文件名>`。
+
+### 背景音乐（每篇必填）
+
+- 每篇文章发布前必须有且只有一首 BGM；workspace 根目录只放一个 mp3（文件名不限，建议 `bgm.mp3`）。
+- front matter 的 `bgm.title`、`bgm.artist` 必须填；`bgm.src` 只作记录，模板按 slug 读取 `static/audio/<slug>/bgm.mp3`。
+- 发布时按第 7 步复制到 `static/audio/<slug>/bgm.mp3`；没有 mp3 不进入构建/发布。
+- 草稿可以暂缺，`draft: false` 前必须补齐；不要用 `bgm.wav` 占位。
 
 ## 图片规范
 
@@ -240,6 +251,7 @@ git push origin main
 | bundle 不存在 / 页面 404 | workspace 还没同步到 bundle；按第 7 步复制，再刷新或重启预览 |
 | 改了 workspace 但预览没变 | 没重新同步 bundle；执行第 7 步复制 |
 | 图片 404 | 图片不在 `bundle/images/`，或 `index.md` 路径不是 `/posts/<slug>/images/...` |
+| 文章页没有唱片 / BGM 不播放 | workspace 根目录没有 mp3，或没有复制到 `static/audio/<slug>/bgm.mp3`；每篇必须有 BGM，按第 7 步检查 |
 | 预览 404 / 列表里没有 | `date` 是未来日期；把 `date` 改到现在，或预览加 `-F` |
 | 构建日志里没有这篇文章 | 文章还是 `draft: true`；校验构建加 `--buildDrafts`，发布构建前改成 `false` |
 | 构建报 `float` 相关错误 | `score` 或 `radar` 写了中文；数值项只能写数字 |
@@ -262,11 +274,12 @@ git push origin main
 - 不替博主开关代理、不改系统代理设置（详见全局 `CLAUDE.md` 的安全边界）。
 - 不把凭据、内网地址、未公开素材发给第三方服务。
 - 不擅自发布、推送、上传；没有博主明确说「发布 / 上线 / 推」，不 commit、不 push。
+- 不发布缺少 BGM 的文章（每篇必须有且只有一首）。
 - 不删除 workspace 里的原始图、候选图或 2x PNG；只清理由 workspace 复制的 bundle。
 
 ## 给新会话的开场提示
 
-> 你负责「瓜圣帝君的博客」的文章发布。先读 `D:\MDzz\AI\boke\blog\CLAUDE.md`、`PUBLISHING.md` 和 `IMAGE-SOURCING.md`，再等我给素材。每篇文章一个 workspace：`D:\MDzz\AI\boke\articles\<中文名>\`，正文、候选图、2x、原图、截图都在里面；预览/发布时只把 `index.md` + `images/*.webp` 复制到 `content/posts/<slug>/`。先确认版式（A/B/C）和 slug；本地预览截 1280 亮/暗、1024、390 四张给我确认；没有我的明确同意，不要 commit、不要 push。
+> 你负责「瓜圣帝君的博客」的文章发布。先读 `D:\MDzz\AI\boke\blog\CLAUDE.md`、`PUBLISHING.md` 和 `IMAGE-SOURCING.md`，再等我给素材。每篇文章一个 workspace：`D:\MDzz\AI\boke\articles\<中文名>\`，正文、候选图、2x、原图、截图都在里面；预览/发布时只把 `index.md` + `images/*.webp` 复制到 `content/posts/<slug>/`。每篇文章必须有且只有一首 BGM：mp3 放 workspace 根目录，曲名/作者写进 front matter。先确认版式（A/B/C）和 slug；本地预览截 1280 亮/暗、1024、390 四张给我确认；没有我的明确同意，不要 commit、不要 push。
 
 ## 发布前验收清单
 
@@ -279,7 +292,7 @@ git push origin main
 - [ ] `workspace/配图/` 只有 WebP；bundle 里只有 `index.md` + `images/*.webp`
 - [ ] `workspace/超分/` 每张都是原图 ×2；`原图/` 有选中原图备份
 - [ ] 四张截图：1280 亮、1280 暗、1024、390；无溢出、无错位
-- [ ] 有 bgm 时：workspace 根目录只有一个 mp3，且已复制为 `static/audio/<slug>/bgm.mp3`
+- [ ] BGM 必填：workspace 根目录只有一个 mp3，已复制为 `static/audio/<slug>/bgm.mp3`；`bgm.title` / `bgm.artist` 已填，预览中唱片可播放
 - [ ] `hugo --gc --minify --cleanDestinationDir --buildDrafts` 无 ERROR、无缺字段 warning
 - [ ] 发布前改成 `draft: false`、`date` = 发布日，再跑一次不带 `--buildDrafts` 的构建
 - [ ] 博主已确认内容和版式

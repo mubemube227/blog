@@ -66,7 +66,7 @@
 | `config/_default/params.yml` | Reimu 主题参数（菜单、侧栏、配色、Twikoo 等） |
 | `content/posts/` | 文章（`mainSections: ["posts"]`，URL 仍是 `/posts/...`；`/posts/` 列表页已关闭）。新文章只放发布副本 `<slug>/index.md` + `<slug>/images/`；旧文章仍是 `<slug>.md` |
 | `D:\MDzz\AI\boke\articles\<中文名>\` | 新文章的 workspace（仓库外，唯一编辑处）：`index.md`、`配图/`、`候选/`、`超分/`、`原图/`、`预览/` |
-| `archetypes/posts/` | 新文章模板（`index.md` + `images/.gitkeep`）；`hugo new content posts/<slug>` 生成后移到 workspace |
+| `archetypes/posts/` | 新文章模板（含必填 `bgm` 字段；`index.md` + `images/.gitkeep`）；`hugo new content posts/<slug>` 生成后移到 workspace |
 | `PUBLISHING.md` | 发布主流程、workspace/bundle、超分、预览、验收（给文章发布会话） |
 | `IMAGE-SOURCING.md` | 找图渠道、候选表、超分细节（给发布会话） |
 | `content/about.md` | 关于页 |
@@ -171,8 +171,9 @@
 ## 文章背景音乐（黑胶唱片）
 
 - 文章页右上角小唱片：`layouts/partials/post/bgm.html`，由 `layouts/partials/article.html` 引入；样式在 `static/css/custom.css` 的「文章页黑胶唱片」，脚本 `static/js/bgm-player.js`。
-- 字段：`bgm: {src, title, artist}`；没有 `bgm` 不显示。`title` 缺省用文章标题，`artist` 可空。
-- 音频：workspace 根目录的 mp3（文件名不限，建议 `bgm.mp3`；只认一个）发布时复制为 `static/audio/<slug>/bgm.mp3`。模板只在 `static/audio/<slug>/bgm.mp3` 存在时渲染唱片；没有 mp3 不显示，不再用 `bgm.wav` 占位。发布/提交见 `PUBLISHING.md` 第 7、9 步。
+- **每篇文章必须有且只有一首 BGM**（发布前检查）；新文章模板已内置 `bgm` 字段。没有 BGM 的文章不要发布。
+- 字段：`bgm: {title, artist}`；`src` 只作记录（模板按 slug 计算实际路径，不读取 `src`）。`title`/`artist` 必须填；没有 `bgm` 或 mp3 不显示唱片。
+- 音频：workspace 根目录的 mp3（文件名不限，建议 `bgm.mp3`；只认一个；**必填**）发布时复制为 `static/audio/<slug>/bgm.mp3`。模板只在它存在时渲染唱片；没有 mp3 的发布文章视为未完成，不要用 `bgm.wav` 占位。发布/提交见 `PUBLISHING.md` 第 7、9 步。
 - 行为：打开文章后自动预加载（不自动播放）；空闲时唱片左侧提示「点击播放音乐」，首次点击后显示曲名/作者；点击播放/暂停（默认音量 15%）；加载、缓冲、失败都有明确状态；滚出视口后停靠（桌面右下、手机左下）。
 - 不改主题；不要改用主题自带的 APlayer/Meting（当前关闭，且依赖 PJAX）。
 

@@ -4,11 +4,11 @@ date: {{ .Date }}
 draft: true
 categories: ["Galgame"]
 description: ""
-# 背景音乐（可选）：把 mp3 放在 workspace 根目录（建议命名 bgm.mp3），发布时复制为 static/audio/<slug>/bgm.mp3；没有 mp3 不显示唱片
-# bgm:
-#   src: /audio/<slug>/bgm.mp3
-#   title: "曲名"
-#   artist: "作者"
+# 背景音乐（必填）：每篇文章都要有一首。把 mp3 放在 workspace 根目录
+# （建议命名 bgm.mp3，只放一个），发布时复制为 static/audio/<slug>/bgm.mp3。
+bgm:
+  title: "【曲名】"
+  artist: "【作者】"
 cover: cover.webp
 toc: false
 # 版式：A 单作品 / B 多作品置顶 → 保持 top；C 多作品分段 → 改成 sections
@@ -42,6 +42,7 @@ workspace（唯一编辑处）：D:\MDzz\AI\boke\articles\<中文名>\
 - 数值项（score、radar 四项）必须是 0–10 的数字；不确定就注释掉或删掉那一行，不要写中文，否则构建会报错。文字字段不确定可以写 待定。
 - 图片放进 workspace 的 配图/（最终 WebP）。命名约定：cover.webp（页面头图/列表封面）、cover-<id>.webp（作品卡封面）、01.webp/02.webp…（正文图）。只有一张主视觉时，头图和作品封面可以指向同一个文件，不用复制。
 - 图片路径先写文件名即可（如 cover.webp、01.webp），发布前我会改成 /posts/<slug>/images/...。
+- BGM 必填：workspace 根目录只放一个 mp3（建议 bgm.mp3）；`bgm.title` / `bgm.artist` 必须填。
 - date：建文件时是当天；发布时改成发布日，不要写未来日期（未来日期线上不显示）。
 - description 留空即可，我会根据正文补一句给你确认。
 -->
