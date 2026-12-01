@@ -36,7 +36,8 @@
      `layouts/partials/header.html` 末尾
 2. **不要改 `hugo.toml` 的 `baseURL`**（已是正式地址）。
 3. 设计基调是**紫蓝色二次元但克制**：首页是整屏标题画面（竖排站名 + 右下菜单），
-   点「开始阅读」后推近失焦、进入半透明玻璃的「存档栏」卡片列表；文章页是场景头图 + ADV 对话框。
+   点「开始阅读」后推近失焦、进入半透明玻璃的「存档栏」卡片列表；文章页是场景头图，标题压在图的底部
+   （2026-12-01 已去掉头图下方的 ADV 概要对话框）。
    特效只保留暗色模式、加载动画、卡片悬浮、目录和首页两拍转场。**不要**开启烟花、
    灵梦鼠标指针、Live2D、音乐播放器（`params.yml` 里已关闭），也不要新增会自动播放的媒体。
 4. 读者在大陆：**不要启用 Google Fonts**（`font.enable: false`，用系统字体）；
@@ -81,7 +82,7 @@
 | `static/favicon.ico` | 标签页图标（16–256 多尺寸，透明；16/32 带 1px 描边） |
 | `data/covers.yml` | 文章卡片随机封面（占位 SVG） |
 | `static/css/custom.css` | V5「夏空信笺」：设计令牌（`--gs-*`）、搜索页、手机端标题、深色强调色、主题切换短过渡 |
-| `static/css/gs-v6.css` | V6「标题画面」：首屏整屏插画 + 竖排站名 + 右下菜单；首页卡片改为「存档」版式；文章页头图 + ADV 对话框 |
+| `static/css/gs-v6.css` | V6「标题画面」：首屏整屏插画 + 竖排站名 + 右下菜单；首页卡片改为「存档」版式；文章页场景头图（ADV 概要框已移除） |
 | `static/css/gs-v7.css` | V7「景深转场」：点「开始阅读」后站名菜单退场、插画推近失焦，进入半透明玻璃存档栏；返回标题、`#posts` 状态 |
 | `layouts/partials/header.html` | 覆盖主题 header.html：首页标题画面结构 + V7 转场脚本（无 JS 时保持 V6） |
 | `static/fonts/gsdj-serif-display.woff2` | 站名/名牌用的小字库 Noto Serif SC 子集（7 个字，OFL） |
@@ -122,6 +123,7 @@
 - `/archives/` 已删除；`/tags/` 与标签分类法已关闭，文章底部标签链接和侧栏标签入口已移除。
 - `content/posts/_index.md` 用 `build.render: never` 关闭 `/posts/` 列表页，文章仍从首页和文章 URL 访问。
 - 分类页 `/categories/` 保留。
+- 文章页正文面板顶部：左侧是「返回上一页」（`layouts/partials/article.html` 的 `.article-back`，站内来源走 `history.back()`，直接打开或外站进来回首页；只在 `mainSections` 输出），右侧是黑胶唱片与提示；日期与字数在唱片下方靠右（`.article-meta-data`）。
 
 ## 首页标题画面与转场（V6 / V7）
 

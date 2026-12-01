@@ -2025,7 +2025,69 @@ body:has(.article-inner) #logo h1 {
 }
 
 .article-meta {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
   padding-top: 26px;
+}
+
+/* 返回上一页：左缘的轻描边胶囊，和首页「返回标题」同一套语言，但落在纸面上 */
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px 7px 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  color: var(--gs-ink);
+  text-decoration: none;
+  border: 1px solid var(--gs-line);
+  border-radius: 999px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.article-back::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 1px 0 0 2px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.article-back:hover {
+  background: var(--gs-sky-wash);
+  border-color: var(--gs-line-strong);
+}
+
+/* 日期与字数靠右；黑胶唱片的提示文字占着右上角，两者放同一行会重叠，
+   所以统一换到第二行（手机上同理），第一行只留返回按钮和唱片 */
+.article-meta-data {
+  display: flex;
+  flex-basis: 100%;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.article-meta-data .article-date {
+  min-height: 0;
+}
+
+@media (max-width: 767px) {
+  /* 手机播放态下曲目信息会出现在唱片正下方，行距留出它的位置，避免和日期叠在一起 */
+  .article-meta {
+    gap: 18px 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .article-back {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 }
 
 .article-date {
@@ -2673,7 +2735,7 @@ html:root[data-theme="dark"] #header-nav:hover {
   }
 
   .article-bgm .bgm-info {
-    top: calc(100% + 4px);
+    top: calc(100% + 2px);
     right: 0;
     flex-direction: row;
     align-items: baseline;

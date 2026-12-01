@@ -8,7 +8,14 @@
     data-aos="{{ .Site.Params.animation.options.article.whole }}"
   >
     <div class="article-meta">
-      {{- partial "post/date.html" . -}}
+      {{- if in .Site.Params.mainSections .Type -}}
+        <a class="article-back" href="{{ "" | relLangURL }}" data-article-back>
+          <span>返回上一页</span>
+        </a>
+      {{- end -}}
+      <div class="article-meta-data">
+        {{- partial "post/date.html" . -}}
+      </div>
     </div>
     {{- partial "post/bgm.html" . -}}
     {{- partial "post/summary.html" . -}}
@@ -157,4 +164,20 @@
     {{- partial "post/nav.html" . -}}
   {{- end -}}
 </article>
+<script>
+  (function () {
+    var back = document.querySelector("[data-article-back]");
+    if (!back) return;
+    back.addEventListener("click", function (e) {
+      /* 来自站内的上一页才真正后退；直接打开、从外站进来时走 href 回首页 */
+      try {
+        var ref = document.referrer && new URL(document.referrer);
+        if (ref && ref.origin === location.origin && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch (err) {}
+    });
+  })();
+</script>
 {{- partial "comment.html" . -}}
