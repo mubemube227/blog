@@ -26,15 +26,19 @@
      `_default/list.html`、`partials/article.html`、`partials/pagination.html`、
      `partials/post/date.html`、`partials/post/tag.html`、`partials/post/game-review.html`、
      `partials/post/game-radar.html`、`partials/post/game-review-list.html`、`partials/sidebar/commonBar.html`、
-     `partials/post.html`、`partials/footer.html`、`shortcodes/game.html`、`shortcodes/game-gallery.html`）
+     `partials/post.html`、`partials/footer.html`、`partials/header.html`、
+     `shortcodes/game.html`、`shortcodes/game-gallery.html`）
    - 自定义样式：`static/css/custom.css`，通过 `params.yml` 的
-     `injector.head_end` 引入
+     `injector.head_end` 引入；首页标题画面与景深转场的样式在 `static/css/gs-v6.css`、
+     `static/css/gs-v7.css`，顺序必须在 `custom.css` 之后
    - 自定义脚本：`assets/js/`（现有 `search.js`、`fuse.basic.min.js`）；主题切换补丁在
-     `static/js/theme-switch.js`（绕过主题 1s 节流，切换时抑制重动画）
+     `static/js/theme-switch.js`（绕过主题 1s 节流，切换时抑制重动画）；首页转场脚本内联在
+     `layouts/partials/header.html` 末尾
 2. **不要改 `hugo.toml` 的 `baseURL`**（已是正式地址）。
-3. 设计基调是**紫蓝色二次元但克制**：横幅 + 右侧栏 + 封面卡片，但特效只保留
-   暗色模式、加载动画、卡片悬浮和目录。**不要**开启烟花、灵梦鼠标指针、Live2D、
-   音乐播放器（`params.yml` 里已关闭），也不要新增会自动播放的媒体。
+3. 设计基调是**紫蓝色二次元但克制**：首页是整屏标题画面（竖排站名 + 右下菜单），
+   点「开始阅读」后推近失焦、进入半透明玻璃的「存档栏」卡片列表；文章页是场景头图 + ADV 对话框。
+   特效只保留暗色模式、加载动画、卡片悬浮、目录和首页两拍转场。**不要**开启烟花、
+   灵梦鼠标指针、Live2D、音乐播放器（`params.yml` 里已关闭），也不要新增会自动播放的媒体。
 4. 读者在大陆：**不要启用 Google Fonts**（`font.enable: false`，用系统字体）；
    不要把资源换成境外 CDN。主题默认 vendor 用 `webcache`（国内 npm 镜像），
    Twikoo 已本地化；新增第三方资源优先放 `static/` 或 `assets/`。
@@ -76,7 +80,13 @@
 | `static/avatar/avatar.png` | 头像（透明线稿，512×512，细灰描边） |
 | `static/favicon.ico` | 标签页图标（16–256 多尺寸，透明；16/32 带 1px 描边） |
 | `data/covers.yml` | 文章卡片随机封面（占位 SVG） |
-| `static/css/custom.css` | 搜索页、手机端标题、深色强调色、主题切换短过渡 |
+| `static/css/custom.css` | V5「夏空信笺」：设计令牌（`--gs-*`）、搜索页、手机端标题、深色强调色、主题切换短过渡 |
+| `static/css/gs-v6.css` | V6「标题画面」：首屏整屏插画 + 竖排站名 + 右下菜单；首页卡片改为「存档」版式；文章页头图 + ADV 对话框 |
+| `static/css/gs-v7.css` | V7「景深转场」：点「开始阅读」后站名菜单退场、插画推近失焦，进入半透明玻璃存档栏；返回标题、`#posts` 状态 |
+| `layouts/partials/header.html` | 覆盖主题 header.html：首页标题画面结构 + V7 转场脚本（无 JS 时保持 V6） |
+| `static/fonts/gsdj-serif-display.woff2` | 站名/名牌用的小字库 Noto Serif SC 子集（7 个字，OFL） |
+| `static/images/home/hero-wide.webp`、`hero.webp` | 首页标题画面插画（宽屏 / 手机） |
+| `static/images/home/hero-wide-blur.webp`、`hero-blur.webp` | 上面两张预模糊版，V7 转场时交叉淡入（由 `scripts-tmp` 里的脚本生成） |
 | `static/js/theme-switch.js` | 主题切换：只保留明/暗两态；绕过主题 1s 节流；切换时加 `theme-switching` 类，保留 140ms 背景过渡并跳过图片模糊动画 |
 | `layouts/search.html` + `assets/js/search.js` + `layouts/index.json` | 本地 Fuse.js 搜索 |
 | `layouts/404.html` | 自定义 404 页（页面不见了 / 回首页 / 搜索） |
@@ -112,6 +122,26 @@
 - `/archives/` 已删除；`/tags/` 与标签分类法已关闭，文章底部标签链接和侧栏标签入口已移除。
 - `content/posts/_index.md` 用 `build.render: never` 关闭 `/posts/` 列表页，文章仍从首页和文章 URL 访问。
 - 分类页 `/categories/` 保留。
+
+## 首页标题画面与转场（V6 / V7）
+
+- 首页初始只有标题画面：整屏插画、竖排「瓜圣帝君 / 的博客」、右下角菜单，文章列表与页脚在
+  DOM 里存在但 `display:none`，页面不能滚动。样式在 `gs-v6.css`，结构在覆盖的
+  `layouts/partials/header.html`。
+- 点「开始阅读」（`[data-gs-start]`）：`gs-v7.css` + 内联脚本分两拍。第一拍站名上浮虚化淡出、
+  菜单右滑淡出、顶栏淡出，插画放大到 1.05 并失焦，交叉淡入预模糊图（460ms）；第二拍标题画面收成
+  128px 窄栏、普通顶栏淡入、左上「返回标题」、卡片按 `--i` 依次上浮（70ms 错开）。
+- 状态用 `html` 上的类：`gs-ts`（有 JS）、`gs-at-title`、`gs-select`、`gs-select-in`、`gs-select-out`；
+  URL 用 `#posts` 记录，浏览器后退/前进用 `popstate` 同步。直接打开 `/#posts` 或分页页直接进入存档栏。
+- 没有 JS 时不加 `gs-ts`，页面退回 V6 的上下排布；`prefers-reduced-motion` 下直接切换、无位移动画。
+- 卡片、侧栏、返回按钮是半透明玻璃，透出固定不动的模糊插画；不用 `backdrop-filter`，因为背景本身已模糊。
+- 卡片模板 `layouts/partials/post.html` 输出 `--i` 序号和存档时间（日期 + 时刻）。改卡片结构时保留
+  `post-wrapper` / `post-wrap` / `post-info` 这些类，V6/V7 的样式依赖它们。
+- 改样式后所有选择器都要以 `body:has(#header .ts-menu)` 限定在首页：文章页、分类页、搜索页共用同一套
+  CSS，不能波及。
+- 回滚：V5/V6/V7 在同一次提交里，`git revert` 这次提交即回到旧版式（PaperMod 时代的模板另有备份）。
+  V7→V6、V6→V5 的细粒度回滚脚本在仓库外 `scripts-tmp/design-iter/`（被 gitignore，不随仓库走）。
+  主题原版 header 在 `themes/reimu/layouts/partials/header.html`，删掉覆盖文件即恢复。
 
 ## Galgame 评测组件
 

@@ -1,0 +1,381 @@
+/* ============================================================
+   V7 景深转场（在 gs-v6.css 之后加载）
+   首屏只有标题画面；点「开始阅读」后：
+     1. 站名上浮、虚化、淡出，菜单向右滑出（约 0.5s）；
+     2. 插画缓慢推近，同时交叉淡入一张预先模糊的同图，像镜头对焦到前景；
+     3. 标题画面收起，存档栏的磨砂卡片依次浮现。
+   卡片是半透明白（暗色为半透明深蓝），透出背后模糊的插画；
+   不用 backdrop-filter，背景图本身已经模糊，滚动时不需要实时计算。
+   只有 JS 加上 html.gs-ts 时生效；没有 JS 时页面保持 V6。
+   回滚到 V6：bash scripts-tmp/design-iter/rollback-v7.sh
+   ============================================================ */
+
+html:root {
+  --gs-select-veil: linear-gradient(180deg, rgba(var(--gs-paper-rgb), 0.34), rgba(var(--gs-paper-rgb), 0.2));
+  --gs-glass: rgba(248, 251, 255, 0.7);
+  --gs-glass-hover: rgba(250, 252, 255, 0.82);
+  --gs-glass-line: rgba(255, 255, 255, 0.62);
+  --gs-glass-line-hover: rgba(255, 255, 255, 0.92);
+  --gs-glass-sheen: rgba(255, 255, 255, 0.7);
+  --gs-glass-mist: #3d536a;
+  --gs-glass-text: #2f4256;
+  --gs-glass-link: #18548a;
+  --gs-glass-well: rgba(255, 255, 255, 0.35);
+  --gs-floor: 244, 248, 252;
+}
+
+html:root[data-theme="dark"] {
+  --gs-select-veil: linear-gradient(180deg, rgba(2, 8, 16, 0.42), rgba(2, 8, 16, 0.54));
+  --gs-glass: rgba(12, 22, 38, 0.48);
+  --gs-glass-hover: rgba(16, 30, 50, 0.68);
+  --gs-glass-line: rgba(150, 200, 240, 0.14);
+  --gs-glass-line-hover: rgba(150, 200, 240, 0.3);
+  --gs-glass-sheen: rgba(255, 255, 255, 0.05);
+  --gs-glass-mist: #9fb4c8;
+  --gs-glass-text: #b3c4d6;
+  --gs-glass-link: #93ccf5;
+  --gs-glass-well: rgba(255, 255, 255, 0.06);
+  --gs-floor: 6, 14, 26;
+}
+
+/* ---------- 两种状态的显隐 ---------- */
+
+html.gs-ts:not(.gs-select-in) body:has(#header .ts-menu) #content,
+html.gs-ts:not(.gs-select-in) body:has(#header .ts-menu) #footer {
+  display: none;
+}
+
+html.gs-ts:not(.gs-select-in) body:has(#header .ts-menu) .sidebar-top {
+  visibility: hidden;
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) #header {
+  height: 128px;
+  min-height: 0;
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) #header-title,
+html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-menu {
+  visibility: hidden;
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) #content {
+  padding-top: 4px;
+}
+
+#main:focus {
+  outline: none;
+}
+
+/* ---------- 背景：清晰图 + 预模糊图，两层都钉在视口上 ---------- */
+
+html.gs-ts body:has(#header .ts-menu) #header::before,
+html.gs-ts body:has(#header .ts-menu) #header::after {
+  position: fixed;
+  inset: 0;
+  transform-origin: 40% 42%;
+  /* 模糊层在第一拍结束前完全盖住清晰层：第二拍出现滚动条、视口变窄时看不出背景位移 */
+  transition: transform 1.6s cubic-bezier(0.16, 0.84, 0.3, 1), opacity 0.46s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.gs-ts body:has(#header .ts-menu) #header::after {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image: var(--gs-select-veil), url("/images/home/hero-wide-blur.webp");
+  background-size: 100% 100%, cover;
+  background-position: center, 24% top;
+  background-repeat: no-repeat;
+}
+
+html.gs-ts.gs-select body:has(#header .ts-menu) #header::before,
+html.gs-ts.gs-select body:has(#header .ts-menu) #header::after {
+  transform: scale(1.05);
+}
+
+html.gs-ts.gs-select body:has(#header .ts-menu) #header::after {
+  opacity: 1;
+}
+
+/* 只靠交叉淡入时，清晰层的线稿会在半透明阶段留下重影；
+   让清晰层同时轻微失焦，看起来才是镜头在对焦，而不是两张图叠化 */
+html.gs-ts body:has(#header .ts-menu) #header::before {
+  transition:
+    transform 1.6s cubic-bezier(0.16, 0.84, 0.3, 1),
+    filter 0.46s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.gs-ts.gs-select body:has(#header .ts-menu) #header::before {
+  filter: blur(8px);
+}
+
+/* 存档栏里清晰层完全被模糊层盖住，不再参与合成 */
+html.gs-ts.gs-select-in body:has(#header .ts-menu) #header::before {
+  visibility: hidden;
+}
+
+/* ---------- 第一拍：站名与菜单退场 ---------- */
+
+html.gs-ts body:has(#header .ts-menu) #logo {
+  transition:
+    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.5s ease;
+}
+
+html.gs-ts.gs-select body:has(#header .ts-menu) #logo {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.985);
+  filter: blur(6px);
+}
+
+html.gs-ts body:has(#header .ts-menu) .ts-menu {
+  transition: opacity 0.38s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.gs-ts.gs-select body:has(#header .ts-menu) .ts-menu {
+  opacity: 0;
+  transform: translate3d(18px, 0, 0);
+  pointer-events: none;
+}
+
+/* 顶栏：标题画面的右上角按钮随站名淡出，第二拍换成普通顶栏再淡入；返回时同样先淡出。
+   只用过渡、不用动画：Chrome 在移除动画的同一帧不会从动画值起过渡，会直接跳变。
+   background 1s 与 top 0.3s 照抄主题，保留滚动时顶栏的收起动画。 */
+html.gs-ts body:has(#header .ts-menu) #header-nav {
+  transition: opacity 0.4s ease, background 1s, top 0.3s;
+}
+
+html.gs-ts.gs-select:not(.gs-select-in) body:has(#header .ts-menu) #header-nav,
+html.gs-ts.gs-select-out body:has(#header .ts-menu) #header-nav {
+  opacity: 0;
+}
+
+/* ---------- 第二拍：存档栏浮现 ---------- */
+
+@keyframes gs-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gs-sink {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+/* 首页卡片改由转场控制，关掉 AOS 的滚动入场，避免两套动画叠在一起 */
+html.gs-ts body:has(#header .ts-menu) #main [data-aos],
+html.gs-ts body:has(#header .ts-menu) #sidebar [data-aos] {
+  opacity: 1;
+  transform: none;
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) .post-wrapper {
+  animation: gs-rise 0.85s cubic-bezier(0.16, 0.84, 0.3, 1) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 70ms);
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) #sidebar {
+  animation: gs-rise 0.95s cubic-bezier(0.16, 0.84, 0.3, 1) 0.12s both;
+}
+
+/* 返回标题画面：先让存档栏沉下淡出，再还原标题 */
+html.gs-ts.gs-select-out body:has(#header .ts-menu) #content,
+html.gs-ts.gs-select-out body:has(#header .ts-menu) #footer {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ---------- 返回标题按钮 ---------- */
+
+.ts-back {
+  display: none;
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-back {
+  position: absolute;
+  bottom: 16px;
+  left: max(16px, calc((100% - 1180px) / 2 + 16px));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 16px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  color: var(--gs-ink);
+  text-decoration: none;
+  background: var(--gs-glass);
+  border: 1px solid var(--gs-glass-line);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 var(--gs-glass-sheen);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  animation: gs-rise 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) both;
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-back::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 1px 0 0 2px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-back:hover {
+  background: var(--gs-glass-hover);
+  border-color: var(--gs-glass-line-hover);
+}
+
+html.gs-ts.gs-select-out body:has(#header .ts-menu) .ts-back {
+  animation: gs-sink 0.3s ease both;
+}
+
+/* ---------- 磨砂存档卡 ---------- */
+
+html.gs-ts body:has(#header .ts-menu) .post-wrapper .post-wrap.gs-slot,
+html.gs-ts body:has(#header .ts-menu) .post-wrapper .post-wrap.gs-slot.aos-animate:hover {
+  background: var(--gs-glass);
+  border: 1px solid var(--gs-glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--gs-glass-sheen),
+    0 26px 50px -38px rgba(var(--gs-ts-ink), 0.6);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+html.gs-ts body:has(#header .ts-menu) .post-wrapper .post-wrap.gs-slot:hover,
+html.gs-ts body:has(#header .ts-menu) .post-wrapper .post-wrap.gs-slot.aos-animate:hover {
+  background: var(--gs-glass-hover);
+  border-color: var(--gs-glass-line-hover);
+}
+
+/* 封面嵌进卡片，四周留一圈磨砂边，像存档的缩略图 */
+html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-cover {
+  width: calc(32% - 10px);
+  margin: 10px 0 10px 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--gs-glass-well);
+}
+
+html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .gs-slot-clock,
+html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-meta > span {
+  color: var(--gs-glass-mist);
+}
+
+html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-meta > span + span {
+  background-image: linear-gradient(var(--gs-glass-line-hover), var(--gs-glass-line-hover));
+}
+
+html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-article {
+  color: var(--gs-glass-text);
+}
+
+/* 侧栏与页脚同一种磨砂 */
+html.gs-ts body:has(#header .ts-menu) .sidebar-wrap,
+html.gs-ts body:has(#header .ts-menu) .widget-wrap {
+  background: var(--gs-glass);
+  border: 1px solid var(--gs-glass-line);
+  box-shadow: inset 0 1px 0 var(--gs-glass-sheen);
+}
+
+html.gs-ts body:has(#header .ts-menu) .sidebar-description,
+html.gs-ts body:has(#header .ts-menu) .sidebar-state {
+  color: var(--gs-glass-mist);
+}
+
+html.gs-ts body:has(#header .ts-menu) #footer {
+  margin-top: 12px;
+  padding-top: 64px;
+  color: var(--gs-glass-text);
+  background: linear-gradient(180deg,
+    rgba(var(--gs-floor), 0) 0%,
+    rgba(var(--gs-floor), 0.76) 42%,
+    rgba(var(--gs-floor), 0.88) 100%);
+}
+
+html.gs-ts body:has(#header .ts-menu) #footer-info a {
+  color: var(--gs-glass-link);
+}
+
+html.gs-ts body:has(#header .ts-menu) .footer-line {
+  display: none;
+}
+
+html.gs-ts body:has(#header .ts-menu) #footer-info {
+  padding: 0 0 22px;
+}
+
+/* ---------- 手机 ---------- */
+
+@media (max-width: 767px) {
+  html.gs-ts body:has(#header .ts-menu) #header::after {
+    background-image: var(--gs-select-veil), url("/images/home/hero-blur.webp");
+    background-position: center, 30% top;
+  }
+
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) #header {
+    height: 120px;
+  }
+
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-back {
+    bottom: 14px;
+  }
+
+  html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-cover {
+    width: calc(36% - 8px);
+    min-height: 96px;
+    margin: 8px 0 8px 8px;
+  }
+}
+
+@media (pointer: coarse) {
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) #header {
+    height: 136px;
+  }
+
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-back {
+    bottom: 16px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- 减少动态效果：直接切换，不做位移和推近 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.gs-ts body:has(#header .ts-menu) #header::before,
+  html.gs-ts body:has(#header .ts-menu) #header::after,
+  html.gs-ts body:has(#header .ts-menu) #logo,
+  html.gs-ts body:has(#header .ts-menu) .ts-menu,
+  html.gs-ts body:has(#header .ts-menu) #header-nav {
+    transition: none;
+  }
+
+  html.gs-ts.gs-select body:has(#header .ts-menu) #header::before,
+  html.gs-ts.gs-select body:has(#header .ts-menu) #header::after {
+    transform: none;
+  }
+
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) .post-wrapper,
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) #sidebar,
+  html.gs-ts.gs-select-in body:has(#header .ts-menu) .ts-back {
+    animation: none;
+  }
+}

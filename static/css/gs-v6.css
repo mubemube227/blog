@@ -1,0 +1,616 @@
+/* ============================================================
+   V6 标题画面（在 custom.css 的 V5「夏空信笺」之后加载）
+   首页 = galgame 标题画面：整屏插画、竖排站名、右下角菜单；
+   列表 = 存档栏：封面 + 存档时间 + 标题，悬停亮起选中线；
+   文章页 = 场景头图 + ADV 对话框（名牌是作者，台词是 description）。
+   回滚到 V5：bash scripts-tmp/design-iter/rollback-v6.sh
+   ============================================================ */
+
+html:root {
+  --gs-ts-ink: 6, 22, 44;
+}
+
+html:root[data-theme="dark"] {
+  --gs-ts-ink: 2, 8, 16;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- 首页：整屏标题画面 ---------- */
+
+body:has(#header .ts-menu) #wrap::before {
+  display: none;
+}
+
+body:has(#header .ts-menu) #header {
+  height: 100vh;
+  height: round(down, 100svh, 1px);
+  min-height: 560px;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
+}
+
+body:has(#header .ts-menu) #header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--gs-paper);
+  background-image:
+    linear-gradient(180deg, rgba(var(--gs-ts-ink), 0) 0%, rgba(var(--gs-ts-ink), 0) 70%, rgba(var(--gs-ts-ink), 0.16) 100%),
+    radial-gradient(ellipse 40% 44% at 100% 84%,
+      rgba(var(--gs-ts-ink), 0.56) 0%,
+      rgba(var(--gs-ts-ink), 0.2) 55%,
+      rgba(var(--gs-ts-ink), 0) 100%),
+    radial-gradient(ellipse 34% 66% at 0% 46%,
+      rgba(var(--gs-ts-ink), 0.36) 0%,
+      rgba(var(--gs-ts-ink), 0.12) 55%,
+      rgba(var(--gs-ts-ink), 0) 100%),
+    var(--gs-hero-veil),
+    url("/images/home/hero-wide.webp");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
+  background-position: center, center, center, center, 24% top;
+  background-repeat: no-repeat;
+}
+
+/* 站名：「瓜圣帝君」一列大字，「的博客」在左侧另起一列小字，底端对齐 */
+body:has(#header .ts-menu) #header-title {
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  transform: translateY(-54%);
+  text-align: left;
+  pointer-events: none;
+}
+
+body:has(#header .ts-menu) #logo {
+  display: inline-block;
+  transform: none;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+body:has(#header .ts-menu) #logo h1 {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 0.2em;
+  margin: 0;
+  writing-mode: horizontal-tb;
+  font-family: var(--gs-display);
+  font-size: clamp(64px, min(8.6vw, 12.5vh), 128px);
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-shadow:
+    0.012em 0 0 rgba(242, 184, 198, 0.65),
+    0 2px 4px rgba(var(--gs-ts-ink), 0.22),
+    0 14px 44px rgba(var(--gs-ts-ink), 0.36);
+}
+
+body:has(#header .ts-menu) .ts-logo-main,
+body:has(#header .ts-menu) .ts-logo-tail {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+body:has(#header .ts-menu) .ts-logo-main {
+  letter-spacing: 0.06em;
+}
+
+body:has(#header .ts-menu) .ts-logo-tail {
+  padding-bottom: 0.06em;
+  font-size: 0.4em;
+  letter-spacing: 0.32em;
+}
+
+/* 菜单：标题画面右下角，像「开始游戏 / 读取 / 设置」 */
+body:has(#header .ts-menu) .ts-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15vh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.ts-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 220px;
+  padding: 11px 4px 11px 48px;
+  font-family: var(--gs-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: #ffffff;
+  text-decoration: none;
+  text-shadow:
+    0 0 2px rgba(var(--gs-ts-ink), 0.45),
+    0 1px 10px rgba(var(--gs-ts-ink), 0.55);
+  opacity: 0;
+  animation: ts-menu-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.ts-menu-item:nth-child(1) { animation-delay: 0.7s; }
+.ts-menu-item:nth-child(2) { animation-delay: 0.8s; }
+.ts-menu-item:nth-child(3) { animation-delay: 0.9s; }
+.ts-menu-item:nth-child(4) { animation-delay: 1s; }
+
+.ts-menu-item > span {
+  position: relative;
+  z-index: 1;
+  margin-right: -0.32em;
+}
+
+/* 选中光带：从右向左淡出 */
+.ts-menu-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  transform: scaleX(0.55);
+  transform-origin: right center;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 右侧细线：悬停时伸长，像游戏菜单的光标 */
+.ts-menu-item::after {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s;
+}
+
+.ts-menu-item:hover::before,
+.ts-menu-item:focus-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.ts-menu-item:hover::after,
+.ts-menu-item:focus-visible::after {
+  width: 46px;
+  background: rgba(242, 184, 198, 0.95);
+}
+
+.ts-menu-item:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 0;
+}
+
+@keyframes ts-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 标题画面可见时：顶栏透明，只留右上角订阅和夜间按钮 */
+html.gs-at-title body:has(#header .ts-menu) #header-nav,
+html.gs-at-title body:has(#header .ts-menu) #header-nav:hover {
+  justify-content: flex-end;
+  padding-right: max(4px, calc((100% - 1180px) / 2 + 4px));
+  background: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.gs-at-title body:has(#header .ts-menu) #main-nav {
+  display: none;
+}
+
+/* 右上角图标放在一枚深蓝半透明底盘上，任何裁切下都看得清 */
+html.gs-at-title body:has(#header .ts-menu) #sub-nav {
+  margin-top: 12px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(var(--gs-ts-ink), 0.42);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html.gs-at-title body:has(#header .ts-menu) #sub-nav .nav-icon,
+html.gs-at-title body:has(#header .ts-menu) #sub-nav .dark-mode-btn {
+  padding: 11px 12px;
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+body:has(#header .ts-menu) #content {
+  padding-top: 64px;
+}
+
+body:has(#header .ts-menu) #main {
+  scroll-margin-top: 24px;
+}
+
+/* ---------- 列表：存档栏 ---------- */
+
+.post-wrapper .post-wrap.gs-slot {
+  height: 188px;
+  margin-bottom: 16px;
+  flex-direction: row !important;
+  border-radius: 3px;
+}
+
+.post-wrapper .post-wrap.gs-slot.aos-animate:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--gs-line-strong);
+}
+
+/* 选中线：左缘一条天空蓝竖线从中间展开 */
+.post-wrap.gs-slot::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  z-index: 3;
+  width: 3px;
+  background: var(--gs-sky);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.post-wrap.gs-slot:hover::before,
+.post-wrap.gs-slot:focus-within::before {
+  transform: scaleY(1);
+}
+
+.post-wrap.gs-slot .post-cover {
+  width: 32%;
+}
+
+.post-wrap.gs-slot .post-info {
+  justify-content: center;
+  padding: 20px 34px 20px 30px;
+}
+
+.gs-slot-stamp {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--gs-ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.gs-slot-date {
+  font-family: var(--gs-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.gs-slot-clock {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gs-mist);
+}
+
+.post-wrap.gs-slot .post-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.post-wrap.gs-slot .post-article {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.post-wrap.gs-slot .post-meta {
+  margin: 12px 0 0;
+}
+
+@media (max-width: 767px) {
+  .post-wrapper .post-wrap.gs-slot {
+    height: auto;
+    min-height: 112px;
+    margin-bottom: 12px;
+  }
+
+  .post-wrap.gs-slot .post-cover {
+    width: 36%;
+    height: auto;
+    min-height: 112px;
+    aspect-ratio: auto;
+  }
+
+  .post-wrap.gs-slot .post-info {
+    padding: 14px 16px;
+  }
+
+  .gs-slot-stamp {
+    margin-bottom: 6px;
+  }
+
+  .gs-slot-date {
+    font-size: 13px;
+  }
+
+  .post-wrap.gs-slot .post-title {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .post-wrap.gs-slot .post-article {
+    display: none;
+  }
+
+  .post-wrap.gs-slot .post-meta {
+    margin-top: 8px;
+  }
+
+  .post-wrap.gs-slot .post-meta > span {
+    font-size: 12px;
+  }
+}
+
+/* ---------- 文章页：场景头图 + ADV 对话框 ---------- */
+
+body:has(.article-inner) #header {
+  height: 62vh;
+  min-height: 440px;
+  max-height: 680px;
+}
+
+body:has(.article-inner) #header > img {
+  height: 100%;
+  -webkit-mask: none;
+  mask: none;
+  object-position: center 28%;
+}
+
+body:has(.article-inner) #header::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* 底部压暗 + 标题身后一团局部暗部：浅色封面上白字也保持 3:1 以上 */
+  background:
+    radial-gradient(ellipse 60% 42% at 19% 76%, rgba(var(--gs-ts-ink), 0.38) 0%, rgba(var(--gs-ts-ink), 0.12) 60%, rgba(var(--gs-ts-ink), 0) 100%),
+    linear-gradient(0deg, rgba(var(--gs-ts-ink), 0.8) 0%, rgba(var(--gs-ts-ink), 0.56) 30%, rgba(var(--gs-ts-ink), 0.2) 52%, rgba(var(--gs-ts-ink), 0) 68%),
+    linear-gradient(180deg, rgba(var(--gs-ts-ink), 0.3) 0%, rgba(var(--gs-ts-ink), 0) 20%);
+}
+
+body:has(.article-inner) #header-title {
+  bottom: 56px;
+  padding: 0 46px;
+}
+
+body:has(#header .adv-box) #header-title {
+  bottom: 104px;
+}
+
+body:has(.article-inner) #logo h1 {
+  font-size: clamp(30px, 3.4vw, 46px);
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(var(--gs-ts-ink), 0.4),
+    0 2px 22px rgba(var(--gs-ts-ink), 0.5);
+}
+
+.adv-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -30px;
+  z-index: 3;
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  opacity: 0;
+  animation: ts-adv-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s forwards;
+}
+
+.adv-box-inner {
+  position: relative;
+  min-height: 92px;
+  padding: 30px 64px 26px 34px;
+  box-sizing: border-box;
+  background: var(--gs-sheet);
+  border: 1px solid var(--gs-line);
+  border-radius: 4px;
+  box-shadow: 0 22px 46px -32px rgba(var(--gs-ts-ink), 0.6);
+}
+
+.adv-name {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  transform: translateY(-50%);
+  padding: 5px 16px 5px 18px;
+  font-family: var(--gs-display);
+  font-size: 14px;
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  background: var(--gs-sky);
+  border-radius: 2px;
+}
+
+html:root[data-theme="dark"] .adv-name {
+  color: var(--gs-paper);
+}
+
+.adv-line {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--gs-text);
+  text-wrap: pretty;
+}
+
+.adv-line::before {
+  content: "「";
+}
+
+.adv-line::after {
+  content: "」";
+}
+
+.adv-next {
+  position: absolute;
+  right: 26px;
+  bottom: 20px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--gs-sky);
+}
+
+@keyframes ts-adv-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body:has(#header .adv-box) #content {
+  margin-top: 56px;
+}
+
+@media (max-width: 767px) {
+  body:has(.article-inner) #header {
+    height: 52vh;
+    min-height: 360px;
+  }
+
+  body:has(.article-inner) #header-title {
+    bottom: 44px;
+    padding: 0 34px;
+  }
+
+  body:has(#header .adv-box) #header-title {
+    bottom: 96px;
+  }
+
+  body:has(.article-inner) #logo h1 {
+    font-size: 26px;
+  }
+
+  .adv-box {
+    bottom: -42px;
+    padding: 0 12px;
+  }
+
+  .adv-box-inner {
+    padding: 22px 40px 18px 20px;
+  }
+
+  .adv-line {
+    font-size: 15px;
+  }
+
+  body:has(#header .adv-box) #content {
+    margin-top: 66px;
+  }
+}
+
+/* ---------- 手机端标题画面 ---------- */
+
+@media (max-width: 767px) {
+  body:has(#header .ts-menu) #header::before {
+    background-image:
+      linear-gradient(180deg, rgba(var(--gs-ts-ink), 0) 0%, rgba(var(--gs-ts-ink), 0) 70%, rgba(var(--gs-ts-ink), 0.16) 100%),
+      radial-gradient(ellipse 80% 40% at 100% 90%,
+        rgba(var(--gs-ts-ink), 0.48) 0%,
+        rgba(var(--gs-ts-ink), 0.16) 55%,
+        rgba(var(--gs-ts-ink), 0) 100%),
+      radial-gradient(ellipse 60% 60% at 0% 40%,
+        rgba(var(--gs-ts-ink), 0.36) 0%,
+        rgba(var(--gs-ts-ink), 0.12) 55%,
+        rgba(var(--gs-ts-ink), 0) 100%),
+      var(--gs-hero-veil),
+      url("/images/home/hero.webp");
+    background-position: center, center, center, center, 30% top;
+  }
+
+  body:has(#header .ts-menu) #header-title {
+    top: 13vh;
+    transform: none;
+  }
+
+  body:has(#header .ts-menu) #logo h1 {
+    font-size: clamp(52px, 15vw, 72px);
+  }
+
+  body:has(#header .ts-menu) .ts-menu {
+    bottom: 11vh;
+  }
+
+  .ts-menu-item {
+    min-width: 180px;
+    padding: 10px 2px 10px 40px;
+    font-size: 16px;
+  }
+
+  body:has(#header .ts-menu) #content {
+    padding-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ts-menu-item,
+  .adv-box {
+    opacity: 1;
+    animation: none;
+  }
+
+  .post-wrap.gs-slot::before,
+  .ts-menu-item::before,
+  .ts-menu-item::after {
+    transition: none;
+  }
+}

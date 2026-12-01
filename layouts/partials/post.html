@@ -1,14 +1,11 @@
 {{- $page := .page -}}
-{{- $index := .index -}}
 {{- $ctx := .ctx -}}
+{{- /* V6 存档栏：封面统一在左；第一行是存档时间（日期 + 时刻），其次标题、一行摘要、字数与分类。
+       回滚：cp scripts-tmp/design-iter/backup-v5/post.html layouts/partials/post.html */ -}}
 
-<div class="post-wrapper">
+<div class="post-wrapper" style="--i: {{ .index }}">
   <div
-    class="{{ if mod $index 2 }}
-      post-wrap right
-    {{ else }}
-      post-wrap left
-    {{ end }}"
+    class="post-wrap left gs-slot"
     data-aos="{{ $ctx.Site.Params.animation.options.home.post }}"
   >
     {{- if $page.Params.link -}}
@@ -34,18 +31,12 @@
     {{- if and $page.Params.weight (or (eq $ctx.Site.Params.sort_order.home "default") (not $ctx.Site.Params.sort_order.home)) -}}
       <div class="post-sticky">{{ i18n "sticky" }}</div>
     {{- end -}}
-    <div
-      class="{{ if mod $index 2 }}
-        post-cover right
-      {{ else }}
-        post-cover left
-      {{ end }}"
-    >
+    <div class="post-cover left">
       {{- if and $page.Params.cover (not (hasPrefix $page.Params.cover "rgb")) -}}
         <img
           data-src="{{ $page.Params.cover | relURL }}"
           data-sizes="auto"
-          alt="{{ .Title }}"
+          alt="{{ $page.Title }}"
           class="lazyload"
         />
       {{- else -}}
@@ -68,21 +59,9 @@
       {{- end -}}
     </div>
     <div class="post-info">
-      <div class="post-meta">
-        <span
-          ><span class="icon-calendar"></span
-          >{{ $page.Date.Format $ctx.Site.Params.dateFormat }}</span
-        >
-        {{- if $ctx.Site.Params.show_update_time -}}
-          <span
-            ><span class="icon-calendar-plus"></span
-            >{{ $page.Lastmod.Format $ctx.Site.Params.dateFormat }}</span
-          >
-        {{- end -}}
-        <span
-          ><span class="icon-pencil"></span
-          >{{ i18n "post.count" $page.WordCount }}</span
-        >
+      <div class="gs-slot-stamp">
+        <time class="gs-slot-date" datetime="{{ $page.Date.Format "2006-01-02T15:04:05-07:00" }}">{{ $page.Date.Format "2006.01.02" }}</time>
+        <span class="gs-slot-clock">{{ $page.Date.Format "15:04" }}</span>
       </div>
       <h2 class="post-title">{{ $page.Title }}</h2>
       <article class="post-article">
@@ -94,6 +73,12 @@
           {{- $page.RawContent | truncate 300 -}}
         {{- end -}}
       </article>
+      <div class="post-meta">
+        <span>{{ i18n "post.count" $page.WordCount }}</span>
+        {{- with $page.Params.categories -}}
+          <span>{{ index . 0 }}</span>
+        {{- end -}}
+      </div>
     </div>
   </div>
 </div>
