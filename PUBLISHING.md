@@ -268,7 +268,8 @@ git push origin main
 
 ## 不能做的事
 
-- 不直接改 `themes/reimu/`；定制走根目录 `layouts/`、`static/css/custom.css`、`config/_default/params.yml`。
+- 不直接改 `themes/reimu/`；定制走根目录 `layouts/`（含覆盖的 `partials/header.html`）、
+  `static/css/custom.css` 与 `static/css/gs-v6.css`、`static/css/gs-v7.css`、`config/_default/params.yml`。
 - 不改 `hugo.toml` 的 `baseURL`。
 - 不启用 Google Fonts、境外 CDN、烟花 / Live2D / 自动播放媒体。
 - 不替博主开关代理、不改系统代理设置（详见全局 `CLAUDE.md` 的安全边界）。

@@ -2,6 +2,8 @@
 
 Hugo 静态博客，主题 **Reimu**，托管在 Cloudflare Pages，评论用 Twikoo。
 
+首页是「标题画面」：整屏插画 + 竖排站名，点「开始阅读」经景深转场进入半透明玻璃的「存档栏」文章列表；文章页是场景头图 + ADV 对话框。细节见 `CLAUDE.md` 的「首页标题画面与转场」。
+
 ## 日常写作与发布（最常用）
 
 1. 新建文章：用 `hugo new content posts/<slug>` 生成模板（只给目录名，不要加
@@ -115,7 +117,11 @@ hugo --gc --minify
 | `static/avatar/avatar.png` | 头像（透明线稿，512×512，细灰描边） |
 | `static/favicon.ico` | 浏览器标签页图标（16–256 多尺寸，透明；16/32 带 1px 描边） |
 | `data/covers.yml` | 文章卡片随机封面 |
-| `static/css/custom.css` | 自定义样式（搜索页、手机端标题、深色强调色、主题切换短过渡） |
+| `static/css/custom.css` | 自定义样式：V5 设计令牌（`--gs-*`）、搜索页、手机端标题、深色强调色、主题切换短过渡 |
+| `static/css/gs-v6.css`、`static/css/gs-v7.css` | 首页标题画面（V6）与景深转场 / 玻璃存档栏（V7）；必须在 custom.css 之后加载 |
+| `layouts/partials/header.html` | 覆盖主题 header：首页标题画面结构 + 转场脚本（无 JS 时退回 V6 排布） |
+| `static/fonts/gsdj-serif-display.woff2` | 站名、ADV 名牌用的字体子集（OFL） |
+| `static/images/home/` | 首页插画 `hero-wide.webp` / `hero.webp` 与转场用的预模糊版 |
 | `static/js/theme-switch.js` | 主题切换补丁：只保留明/暗两态，去掉 1s 点击节流，切换时跳过图片模糊动画 |
 | `layouts/search.html`、`assets/js/search.js`、`layouts/index.json` | 站内本地搜索（Fuse.js） |
 | `layouts/404.html` | 自定义 404 页 |
