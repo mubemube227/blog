@@ -268,16 +268,6 @@
         </h2>
       {{- end -}}
     </div>
-      {{- /* V6 文章页：description 放进 ADV 对话框，名牌是作者 */ -}}
-      {{- if and .IsPage (in .Site.Params.mainSections .Type) .Params.description -}}
-        <div class="adv-box">
-          <div class="adv-box-inner">
-            <span class="adv-name">{{ .Site.Params.author }}</span>
-            <p class="adv-line">{{ .Params.description | plainify }}</p>
-            <span class="adv-next" aria-hidden="true"></span>
-          </div>
-        </div>
-      {{- end -}}
     {{- end -}}
   </div>
 </header>
