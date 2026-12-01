@@ -1,6 +1,6 @@
 {{- $page := .page -}}
 {{- $ctx := .ctx -}}
-{{- /* V6 存档栏：封面统一在左；第一行是存档时间（日期 + 时刻），其次标题、一行摘要、字数与分类。
+{{- /* V6 存档栏：封面统一在左；第一行是存档日期（年月日），其次标题、一行摘要、字数与分类。
        回滚：cp scripts-tmp/design-iter/backup-v5/post.html layouts/partials/post.html */ -}}
 
 <div class="post-wrapper" style="--i: {{ .index }}">
@@ -61,7 +61,6 @@
     <div class="post-info">
       <div class="gs-slot-stamp">
         <time class="gs-slot-date" datetime="{{ $page.Date.Format "2006-01-02T15:04:05-07:00" }}">{{ $page.Date.Format "2006.01.02" }}</time>
-        <span class="gs-slot-clock">{{ $page.Date.Format "15:04" }}</span>
       </div>
       <h2 class="post-title">{{ $page.Title }}</h2>
       <article class="post-article">

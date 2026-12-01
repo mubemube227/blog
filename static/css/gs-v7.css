@@ -274,7 +274,6 @@ html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-cover {
   background: var(--gs-glass-well);
 }
 
-html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .gs-slot-clock,
 html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-meta > span {
   color: var(--gs-glass-mist);
 }

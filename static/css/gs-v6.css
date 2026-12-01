@@ -318,12 +318,6 @@ body:has(#header .ts-menu) #main {
   letter-spacing: 0.06em;
 }
 
-.gs-slot-clock {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--gs-mist);
-}
-
 .post-wrap.gs-slot .post-title {
   margin: 0 0 6px;
   font-size: 22px;

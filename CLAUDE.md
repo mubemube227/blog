@@ -137,7 +137,7 @@
   URL 用 `#posts` 记录，浏览器后退/前进用 `popstate` 同步。直接打开 `/#posts` 或分页页直接进入存档栏。
 - 没有 JS 时不加 `gs-ts`，页面退回 V6 的上下排布；`prefers-reduced-motion` 下直接切换、无位移动画。
 - 卡片、侧栏、返回按钮是半透明玻璃，透出固定不动的模糊插画；不用 `backdrop-filter`，因为背景本身已模糊。
-- 卡片模板 `layouts/partials/post.html` 输出 `--i` 序号和存档时间（日期 + 时刻）。改卡片结构时保留
+- 卡片模板 `layouts/partials/post.html` 输出 `--i` 序号和存档日期（只到年月日，不显示时刻）。改卡片结构时保留
   `post-wrapper` / `post-wrap` / `post-info` 这些类，V6/V7 的样式依赖它们。
 - 改样式后所有选择器都要以 `body:has(#header .ts-menu)` 限定在首页：文章页、分类页、搜索页共用同一套
   CSS，不能波及。
