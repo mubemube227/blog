@@ -261,7 +261,8 @@ body:has(#header .ts-menu) #main {
 /* ---------- 列表：存档栏 ---------- */
 
 .post-wrapper .post-wrap.gs-slot {
-  height: 188px;
+  /* 去掉摘要后只剩三行信息，卡片相应收紧 */
+  height: 168px;
   margin-bottom: 16px;
   flex-direction: row !important;
   border-radius: 3px;
@@ -306,7 +307,7 @@ body:has(#header .ts-menu) #main {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   color: var(--gs-ink);
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -319,17 +320,13 @@ body:has(#header .ts-menu) #main {
 }
 
 .post-wrap.gs-slot .post-title {
-  margin: 0 0 6px;
-  font-size: 22px;
-}
-
-.post-wrap.gs-slot .post-article {
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
+  margin: 0 0 14px;
+  /* 宽屏 28px 撑起标题；1024 等窄一些的桌面随视口收小，避免长标题截得太狠 */
+  font-size: clamp(23px, 2.2vw, 28px);
 }
 
 .post-wrap.gs-slot .post-meta {
-  margin: 12px 0 0;
+  margin: 0;
 }
 
 @media (max-width: 767px) {
@@ -351,7 +348,7 @@ body:has(#header .ts-menu) #main {
   }
 
   .gs-slot-stamp {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .gs-slot-date {
@@ -359,16 +356,13 @@ body:has(#header .ts-menu) #main {
   }
 
   .post-wrap.gs-slot .post-title {
-    font-size: 16px;
+    margin-bottom: 8px;
+    font-size: 18px;
     line-height: 1.45;
   }
 
-  .post-wrap.gs-slot .post-article {
-    display: none;
-  }
-
   .post-wrap.gs-slot .post-meta {
-    margin-top: 8px;
+    margin: 0;
   }
 
   .post-wrap.gs-slot .post-meta > span {

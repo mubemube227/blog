@@ -1826,15 +1826,6 @@ body:has(#main > .post-wrapper) #content {
   color: var(--gs-sky-deep);
 }
 
-.post-article {
-  font-size: 14px;
-  line-height: 1.85;
-  color: var(--gs-mist);
-  text-wrap: pretty;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
 .post-sticky {
   border-radius: 0 0 var(--gs-radius) 0;
   font-size: 13px;

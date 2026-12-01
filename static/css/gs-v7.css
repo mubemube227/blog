@@ -282,10 +282,6 @@ html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-meta > span + spa
   background-image: linear-gradient(var(--gs-glass-line-hover), var(--gs-glass-line-hover));
 }
 
-html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-article {
-  color: var(--gs-glass-text);
-}
-
 /* 侧栏与页脚同一种磨砂 */
 html.gs-ts body:has(#header .ts-menu) .sidebar-wrap,
 html.gs-ts body:has(#header .ts-menu) .widget-wrap {

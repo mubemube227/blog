@@ -1,6 +1,6 @@
 {{- $page := .page -}}
 {{- $ctx := .ctx -}}
-{{- /* V6 存档栏：封面统一在左；第一行是存档日期（年月日），其次标题、一行摘要、字数与分类。
+{{- /* V6 存档栏：封面统一在左；第一行是存档日期（年月日），其次标题、字数与分类。
        回滚：cp scripts-tmp/design-iter/backup-v5/post.html layouts/partials/post.html */ -}}
 
 <div class="post-wrapper" style="--i: {{ .index }}">
@@ -59,19 +59,10 @@
       {{- end -}}
     </div>
     <div class="post-info">
+      <h2 class="post-title">{{ $page.Title }}</h2>
       <div class="gs-slot-stamp">
         <time class="gs-slot-date" datetime="{{ $page.Date.Format "2006-01-02T15:04:05-07:00" }}">{{ $page.Date.Format "2006.01.02" }}</time>
       </div>
-      <h2 class="post-title">{{ $page.Title }}</h2>
-      <article class="post-article">
-        {{- if $page.Params.description -}}
-          {{- $page.Params.description | plainify | truncate 300 -}}
-        {{- else if $page.Summary -}}
-          {{- $page.Summary  | plainify | truncate 300 -}}
-        {{- else -}}
-          {{- $page.RawContent | truncate 300 -}}
-        {{- end -}}
-      </article>
       <div class="post-meta">
         <span>{{ i18n "post.count" $page.WordCount }}</span>
         {{- with $page.Params.categories -}}
