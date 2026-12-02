@@ -25,15 +25,13 @@ html:root {
 }
 
 html:root[data-theme="dark"] {
-  /* 与亮色同一层薄雾：暗色下背景插画保持亮色的亮度，只让卡片与文字换色 */
-  --gs-select-veil: linear-gradient(180deg, rgba(244, 248, 252, 0.34), rgba(244, 248, 252, 0.2));
+  --gs-select-veil: linear-gradient(180deg, rgba(2, 8, 16, 0.42), rgba(2, 8, 16, 0.54));
   --gs-glass: rgba(12, 22, 38, 0.48);
   --gs-glass-hover: rgba(16, 30, 50, 0.68);
   --gs-glass-line: rgba(150, 200, 240, 0.14);
   --gs-glass-line-hover: rgba(150, 200, 240, 0.3);
   --gs-glass-sheen: rgba(255, 255, 255, 0.05);
-  /* 背景与亮色同亮度后，暗玻璃卡上的次要文字要提亮才够 4.5:1 */
-  --gs-glass-mist: #d3e0ee;
+  --gs-glass-mist: #9fb4c8;
   --gs-glass-text: #b3c4d6;
   --gs-glass-link: #93ccf5;
   --gs-glass-well: rgba(255, 255, 255, 0.06);
