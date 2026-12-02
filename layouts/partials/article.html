@@ -7,19 +7,22 @@
     class="article-inner"
     data-aos="{{ .Site.Params.animation.options.article.whole }}"
   >
-    <div class="article-meta">
-      {{- if in .Site.Params.mainSections .Type -}}
+    {{- $isPost := in .Site.Params.mainSections .Type -}}
+    {{- if $isPost -}}
+      <div class="article-meta">
         <a class="article-back" href="{{ "" | relLangURL }}" data-article-back>
           <span>返回上一页</span>
         </a>
-      {{- end -}}
-      <div class="article-meta-data">
-        {{- partial "post/date.html" . -}}
+        <div class="article-meta-data">
+          {{- partial "post/date.html" . -}}
+        </div>
       </div>
-    </div>
+    {{- end -}}
     {{- partial "post/bgm.html" . -}}
     {{- partial "post/summary.html" . -}}
-    <div class="hr-line"></div>
+    {{- if $isPost -}}
+      <div class="hr-line"></div>
+    {{- end -}}
     {{- if eq .Params.review_layout "top" -}}
       {{- partial "post/game-review-list.html" . -}}
     {{- else if eq .Params.review_layout "sections" -}}
