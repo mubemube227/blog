@@ -123,6 +123,7 @@
 - `/archives/` 已删除；`/tags/` 与标签分类法已关闭，文章底部标签链接和侧栏标签入口已移除。
 - `content/posts/_index.md` 用 `build.render: never` 关闭 `/posts/` 列表页，文章仍从首页和文章 URL 访问。
 - 分类页 `/categories/` 保留。
+- 站点默认暗色：`params.yml` 的 `dark_mode.type: true`，并在 `injector.head_begin` 有一段首屏前置脚本——在渲染前按访客保存的 `dark_mode` 设置 `data-theme`（没有保存过就默认暗色），加载画面和页面不会先闪成另一主题；访客手动切到亮色后按访客的选择保存。
 - 文章页正文面板顶部：左侧是「返回上一页」（`layouts/partials/article.html` 的 `.article-back`，站内来源走 `history.back()`，直接打开或外站进来回首页；只在 `mainSections` 输出），右侧是黑胶唱片与提示；日期与字数在唱片下方靠右（`.article-meta-data`）。
 
 ## 首页标题画面与转场（V6 / V7）

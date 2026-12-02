@@ -227,7 +227,7 @@ dark_mode:
   # true means that the dark mode is enabled by default
   # false means that the dark mode is disabled by default
   # auto means that the dark mode is automatically switched according to the system settings
-  type: auto # true | false | auto
+  type: true # true | false | auto（本站默认暗色；访客手动切换后按访客选择）
 
 ########################################
 # Analytics
@@ -612,7 +612,10 @@ home_categories:
 # Inject code snippet
 # Make sure your code snippet is safeHTML
 injector:
-  head_begin: # Inject code snippet right after <head>
+  # 默认暗色：首屏渲染前按访客保存的选择设置 data-theme（没有保存过就默认暗色），
+  # 避免加载画面和页面先闪成另一主题
+  head_begin: '<script>(function(){try{var m=localStorage.getItem("dark_mode");var d=m!=="false";if(m!=="true"&&m!=="false")localStorage.setItem("dark_mode","true");var e=document.documentElement;if(d)e.setAttribute("data-theme","dark");else e.removeAttribute("data-theme");}catch(e){}})();</script>'
+
   head_end: '<link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/gs-v6.css"><link rel="stylesheet" href="/css/gs-v7.css">'
   body_begin: # Inject code snippet right after <body>
   body_end: '<script src="/js/theme-switch.js"></script>' # Inject code snippet right before </body>
