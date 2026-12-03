@@ -229,9 +229,14 @@
         {{- end -}}
   
         {{- if $title -}}
-          <span id="logo">
-            <h1 data-aos="{{ .Site.Params.animation.options.header.title }}">{{ $title }}</h1>
-          </span>
+          {{- if .Params.hide_header_title -}}
+            {{- /* 视觉上不显示页头大字，但保留 h1 给搜索引擎与读屏 */ -}}
+            <h1 class="sr-only">{{ $title }}</h1>
+          {{- else -}}
+            <span id="logo">
+              <h1 data-aos="{{ .Site.Params.animation.options.header.title }}">{{ $title }}</h1>
+            </span>
+          {{- end -}}
         {{- end -}}
       {{- end -}}
   
