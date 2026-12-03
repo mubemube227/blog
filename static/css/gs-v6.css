@@ -74,7 +74,8 @@ body:has(#header .ts-menu) #header-title {
   margin: 0 auto;
   padding: 0 16px;
   box-sizing: border-box;
-  transform: translateY(-54%);
+  /* 宽屏有富余边距时把标题整体左移一点；窄屏保持原位，避免贴边 */
+  transform: translateX(clamp(-24px, calc((100vw - 1180px) * -0.3), 0px)) translateY(-54%);
   text-align: left;
   pointer-events: none;
 }
@@ -133,7 +134,7 @@ body:has(#header .ts-menu) .ts-menu {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 7px;
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 16px;
@@ -145,11 +146,12 @@ body:has(#header .ts-menu) .ts-menu {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
-  min-width: 220px;
-  padding: 11px 4px 11px 48px;
+  gap: 18px;
+  min-width: 260px;
+  padding: 14px 4px 14px 54px;
   font-family: var(--gs-serif);
-  font-size: 18px;
+  /* 放大菜单字：标题画面右下角更有存在感，仍保持右对齐的轻量感 */
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: 0.32em;
   color: #ffffff;
@@ -189,7 +191,7 @@ body:has(#header .ts-menu) .ts-menu {
   content: "";
   position: relative;
   z-index: 1;
-  width: 22px;
+  width: 28px;
   height: 1px;
   background: rgba(255, 255, 255, 0.7);
   transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s;
@@ -203,7 +205,7 @@ body:has(#header .ts-menu) .ts-menu {
 
 .ts-menu-item:hover::after,
 .ts-menu-item:focus-visible::after {
-  width: 46px;
+  width: 58px;
   background: rgba(242, 184, 198, 0.95);
 }
 
@@ -469,9 +471,9 @@ body:has(.article-inner) #logo h1 {
   }
 
   .ts-menu-item {
-    min-width: 180px;
-    padding: 10px 2px 10px 40px;
-    font-size: 16px;
+    min-width: 200px;
+    padding: 12px 2px 12px 44px;
+    font-size: 18px;
   }
 
   body:has(#header .ts-menu) #content {
