@@ -16,11 +16,11 @@
   <div class="sidebar-description">{{ $params.description }}</div>
 </div>
 <div class="sidebar-state">
-  <div class="sidebar-state-article">
+  <a class="sidebar-state-article" href="{{ "" | relLangURL }}#posts" aria-label="sidebar-state-article-link">
     <div>{{ i18n "sidebar.post" }}</div>
     {{- $posts := (where .ctx.Page.Site.RegularPages "Section" "in" $params.mainSections) -}}
     <div class="sidebar-state-number">{{ len $posts }}</div>
-  </div>
+  </a>
   <a class="sidebar-state-category" href="{{ "categories/" | relLangURL }}" aria-label="sidebar-state-category-link">
     <div>{{ i18n "sidebar.category" }}</div>
     <div class="sidebar-state-number">
