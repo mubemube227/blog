@@ -342,13 +342,23 @@ body:has(#header .ts-menu) #main {
     height: auto;
     min-height: 112px;
     margin-bottom: 12px;
+    border-radius: 16px;
   }
 
+  /* 选中线跟着圆角收进来，不再顶到卡片上下边缘 */
+  .post-wrap.gs-slot::before {
+    top: 12px;
+    bottom: 12px;
+  }
+
+  /* 封面加宽到 42% 并固定 3:2，更接近原图的横向比例；卡片总高基本不变 */
   .post-wrap.gs-slot .post-cover {
-    width: 36%;
+    width: 42%;
     height: auto;
-    min-height: 112px;
-    aspect-ratio: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    align-self: flex-start;
+    border-radius: 12px;
   }
 
   .post-wrap.gs-slot .post-info {
@@ -422,9 +432,34 @@ body:has(.article-inner) #logo h1 {
 }
 
 @media (max-width: 767px) {
+  /* 非文章单页（如关于页）沿用原来的固定头图高度 */
   body:has(.article-inner) #header {
     height: 52vh;
     min-height: 360px;
+  }
+
+  /* 头图按原图比例自然展开：图片回到文档流、完整显示，底部渐变与标题仍然压在图上 */
+  /* 只作用于文章（有返回按钮的单页），关于页等保持原头图高度 */
+  body:has(.article-back) #header:has(> img[src]) {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  body:has(.article-back) #header:has(> img[src]) > img {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* 头图高度不再固定，用一层绝对定位的覆盖层撑满图片，标题的底部对齐才有着落 */
+  body:has(.article-back) #header:has(> img[src]) #header-outer {
+    position: absolute;
+    inset: 0;
+    height: auto;
   }
 
   body:has(.article-inner) #header-title {

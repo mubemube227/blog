@@ -334,9 +334,12 @@ html.gs-ts body:has(#header .ts-menu) #footer-info {
   }
 
   html.gs-ts body:has(#header .ts-menu) .post-wrap.gs-slot .post-cover {
-    width: calc(36% - 8px);
-    min-height: 96px;
+    width: calc(42% - 8px);
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    align-self: flex-start;
     margin: 8px 0 8px 8px;
+    border-radius: 12px;
   }
 }
 
