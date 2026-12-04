@@ -23,6 +23,10 @@
   {{- end -}}
 {{- end -}}
 {{- $studio := index $game "studio" -}}
+{{- $studioLabel := index $game "studio_label" -}}
+{{- if not $studioLabel -}}{{- $studioLabel = i18n "game.studio" -}}{{- end -}}
+{{- $originalLang := index $game "original_title_lang" -}}
+{{- if not $originalLang -}}{{- $originalLang = "ja" -}}{{- end -}}
 {{- $releaseRaw := index $game "release" -}}
 {{- $radarScores := index $game "radar" -}}
 {{- $scoreRaw := index $game "score" -}}
@@ -34,6 +38,7 @@
 -}}
 {{- $panelValues := dict -}}
 {{- $panelValid := reflect.IsMap $radarScores -}}
+{{- $hasRadar := reflect.IsMap $radarScores -}}
 {{- if $panelValid -}}
   {{- range $panelDims -}}
     {{- $key := .key -}}
@@ -80,7 +85,7 @@
 {{- if not $release -}}{{ warnf "%s release missing in %s" $gamePrefix $page.RelPermalink }}{{ end -}}
 {{- if not $score -}}{{ warnf "%s score missing in %s" $gamePrefix $page.RelPermalink }}{{ end -}}
 
-<section class="game-review{{ if $feature }} game-review--feature{{ end }}"{{ with $anchor }} id="{{ . }}"{{ end }} aria-label="{{ $title | default "游戏" }}：作品信息与评分">
+<section class="game-review{{ if $feature }} game-review--feature{{ end }}{{ if not $hasRadar }} game-review--no-radar{{ end }}"{{ with $anchor }} id="{{ . }}"{{ end }} aria-label="{{ $title | default "游戏" }}：作品信息与评分">
   <div class="game-review-card">
     <div class="game-review-cover{{ if not $cover }} game-review-placeholder{{ end }}">
       {{- with $cover -}}
@@ -111,11 +116,11 @@
             <span class="game-review-label game-review-label--desktop">{{ i18n "game.original_title" }}</span>
             <span class="game-review-label game-review-label--mobile">{{ i18n "game.name_mobile" }}</span>
           </dt>
-          <dd class="game-review-original" lang="ja">{{ . }}</dd>
+          <dd class="game-review-original" lang="{{ $originalLang }}">{{ . }}</dd>
         </div>
         {{- end }}
         <div>
-          <dt>{{ i18n "game.studio" }}</dt>
+          <dt>{{ $studioLabel }}</dt>
           <dd>{{ $studio | default (i18n "game.pending") }}</dd>
         </div>
         <div>
@@ -134,6 +139,7 @@
       </ul>
       {{- end }}
     </div>
+    {{- if $hasRadar }}
     <div class="game-review-radar">
       <div class="game-review-radar-frame">
         {{- partial "post/game-radar.html" (dict "scores" $radarScores "title" $title "page" .) -}}
@@ -152,5 +158,6 @@
         <span class="game-review-placeholder">{{ i18n "game.radar_pending" }}</span>
       {{- end -}}
     </div>
+    {{- end }}
   </div>
 </section>

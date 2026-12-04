@@ -682,7 +682,8 @@ body:has(.game-review-article) #header::after {
         align-self: center;
         margin: 0;
         padding: 0;
-        font-size: 22px;
+        font-size: 24px;
+        line-height: 1.3;
     }
 
     .game-review.game-review--feature .game-review-meta,
@@ -694,8 +695,8 @@ body:has(.game-review-article) #header::after {
     .game-review.game-review--feature .game-review-meta {
         grid-area: meta;
         grid-template-columns: 4em minmax(0, 1fr);
-        gap: 4px 8px;
-        margin-top: 10px;
+        gap: 6px 8px;
+        margin-top: 12px;
         font-size: 13px;
         line-height: 1.6;
     }
@@ -704,6 +705,9 @@ body:has(.game-review-article) #header::after {
         width: 4em;
         font-size: 13px;
         line-height: 1.6;
+        text-align: left;
+        text-align-last: left;
+        text-justify: auto;
         opacity: 0.8;
     }
 
@@ -715,7 +719,7 @@ body:has(.game-review-article) #header::after {
     .game-review.game-review--feature .game-review-tags {
         grid-area: tags;
         gap: 6px;
-        margin-top: 10px;
+        margin-top: 12px;
     }
 
     .game-review.game-review--feature .game-review-tags li {
@@ -763,42 +767,55 @@ body:has(.game-review-article) #header::after {
     .game-review.game-review--feature .game-review-cover {
         position: relative;
         width: 320px;
-        height: auto;
+        height: 100%;
         min-height: 0;
         max-height: none;
         aspect-ratio: auto;
-        align-self: start;
+        align-self: stretch;
         border-radius: 0;
         overflow: hidden;
     }
 
     .game-review.game-review--feature .game-review-cover img {
-        position: static;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
+        height: 100%;
         max-height: none;
-        object-fit: initial;
+        object-fit: cover;
     }
 
     .game-review.game-review--feature .game-review-title {
         padding-top: 14px;
-        font-size: 22px;
+        font-size: 26px;
+        line-height: 1.25;
     }
 
     .game-review.game-review--feature .game-review-meta {
-        margin-top: 10px;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 8px 10px;
+        margin-top: 12px;
         font-size: 13px;
+        line-height: 1.5;
     }
 
     .game-review.game-review--feature .game-review-meta dt {
+        width: 48px;
         font-size: 13px;
+        line-height: 1.5;
+        text-align: left;
+        text-align-last: left;
+        text-justify: auto;
     }
 
     .game-review.game-review--feature .game-review-meta dd {
         font-size: 14px;
+        line-height: 1.5;
     }
 
     .game-review.game-review--feature .game-review-tags {
+        margin-top: 12px;
+        gap: 8px;
         padding-bottom: 14px;
     }
 
@@ -820,6 +837,17 @@ body:has(.game-review-article) #header::after {
         align-self: end;
         justify-self: center;
         margin: 8px 0 12px;
+    }
+}
+
+/* ---------- 无雷达作品卡：沿用 A 版式，右侧只留总分徽章 ---------- */
+@media (min-width: 1200px) {
+    .game-review.game-review--feature.game-review--no-radar .game-review-card {
+        grid-template-columns: 320px minmax(0, 1fr) 128px;
+        grid-template-areas:
+            "cover title score"
+            "cover meta  score"
+            "cover tags  score";
     }
 }
 
@@ -2078,6 +2106,30 @@ body:has(.article-inner) #logo h1 {
 
 .article-meta-data .article-date {
   min-height: 0;
+}
+
+/* 日期与字数移到正文底部、和分类标签同一行；平板 1024 保持冻结，仍在顶部 */
+.article-footer-meta {
+  display: none;
+}
+
+@media (min-width: 1200px), (max-width: 760px) {
+  .article-meta-data {
+    display: none;
+  }
+
+  .article-footer-meta {
+    display: block;
+    float: right;
+    margin-left: 16px;
+  }
+}
+
+/* 有作品卡的文章：去掉元信息与卡片之间的分割线，卡片自身边框已足够；平板 1024 保持冻结 */
+@media (min-width: 1200px), (max-width: 760px) {
+  body:has(.game-review-article) .hr-line {
+    visibility: hidden;
+  }
 }
 
 @media (max-width: 767px) {

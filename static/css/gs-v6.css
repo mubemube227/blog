@@ -473,6 +473,28 @@ body:has(.article-inner) #logo h1 {
 
 }
 
+/* 文章页头图缩小：桌面 440px、手机 400px；只作用于有返回按钮的文章，平板 1024 保持冻结基线 */
+@media (min-width: 1200px) {
+  body:has(.article-back) #header:has(> img[src]) {
+    height: 440px;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(.article-back) #header:has(> img[src]) {
+    height: 400px;
+    min-height: 0;
+    max-height: none;
+  }
+
+  body:has(.article-back) #header:has(> img[src]) > img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 /* ---------- 手机端标题画面 ---------- */
 
 @media (max-width: 767px) {

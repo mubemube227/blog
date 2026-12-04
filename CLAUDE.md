@@ -49,6 +49,7 @@
    复制到 `content/posts/<slug>/`（bundle 只是发布副本，`<slug>` 仍用英文/罗马音）。旧文章的图片仍在
    `static/images/games/<slug>/`，不迁移；旧 `originals/<slug>/` 备份不动。
 6. 提交信息用中文，一句话说明改动。改完先本地 `hugo --gc --minify` 确认无报错再提交。
+7. **平板端（761–1199px，验收宽度 1024）的博客设计已冻结。** 除用户明确要求改平板外，不要修改该宽度档的布局、字号、间距、卡片或页面样式；新文章沿用现有 1024 表现。桌面 1280 和手机 390 仍按各自需求处理。1024 截图只作回归检查：桌面/手机改动若波及平板，必须让 1024 表现保持不变。
 
 ## 前端设计与验收流程（强制）
 
@@ -62,6 +63,8 @@
 5. **汇报**：未 PASS（或用户明确豁免）前，不要对用户说「完成了」；功能与构建验证仍由主 agent 自己做。
 
 评审至少覆盖：需求逐条满足、视觉层级、对齐与间距节奏、字号/行高、亮暗色对比、三档宽度、是否像模板化默认样式。一个评审子 agent 就够，不要为此组队。
+
+**平板 1024 是冻结基线**：评审只核对是否保持不变，不提平板改版；因桌面/手机改动导致 1024 回归时，优先撤销波及改动，而不是重设计平板。
 
 ## 目录速览
 
@@ -124,7 +127,7 @@
 - `content/posts/_index.md` 用 `build.render: never` 关闭 `/posts/` 列表页，文章仍从首页和文章 URL 访问。
 - 分类页 `/categories/` 保留。
 - 站点默认暗色：`params.yml` 的 `dark_mode.type: true`，并在 `injector.head_begin` 有一段首屏前置脚本——在渲染前按访客保存的 `dark_mode` 设置 `data-theme`（没有保存过就默认暗色），加载画面和页面不会先闪成另一主题；访客手动切到亮色后按访客的选择保存。
-- 文章页正文面板顶部：左侧是「返回上一页」（`layouts/partials/article.html` 的 `.article-back`，站内来源走 `history.back()`，直接打开或外站进来回首页；只在 `mainSections` 输出），右侧是黑胶唱片与提示；日期与字数在唱片下方靠右（`.article-meta-data`）。
+- 文章页正文面板顶部：左侧是「返回上一页」（`layouts/partials/article.html` 的 `.article-back`，站内来源走 `history.back()`，直接打开或外站进来回首页；只在 `mainSections` 输出），右侧是黑胶唱片与提示；日期与字数在正文底部 footer 右侧、与分类标签同一行（`.article-footer-meta`；桌面/手机生效，平板 1024 冻结保持顶部 `.article-meta-data`）。有作品卡的文章，卡片上方 `.hr-line` 在桌面/手机 `visibility:hidden`（保留原高度/间距，不出现 2px 贴边），平板 1024 保持原样；文章场景头图桌面 440px、手机 400px，平板 1024 冻结保持 62vh。
 
 ## 首页标题画面与转场（V6 / V7）
 
@@ -154,24 +157,24 @@
 - 版式命名：**A = 单作品**（`top` + 一个 `games` 条目）；**B = 多作品卡片置顶**
   （`top` + 多个 `games`）；**C = 多作品分段插卡**（`sections` + `game` shortcode）。
 - 多作品数据：顶层 `cover` + `review_layout` + `games` 列表，每项含
-  `id`、`title`、`original_title`、`tags`、`studio`、`release`、`score`、`cover`、`radar`。
-  `radar` 四项：`story`（剧情）、`character`（人设）、`music`（音乐）、`art`（美术），每项 0–10；
-  雷达图以 4 分为起点绘制（中心 = 4、外圈 = 10，低于 4 按 4 显示）。
-  `original_title` 可选；`tags` 仅用于作品卡展示，不接入站点标签分类法。
+  `id`、`title`、`original_title`、`original_title_lang`、`studio`、`studio_label`、`release`、`score`、`cover`、`tags`、`radar`。
+  `radar` 可选：四项 `story`（剧情）、`character`（人设）、`music`（音乐）、`art`（美术），每项 0–10；
+  雷达图以 4 分为起点绘制（中心 = 4、外圈 = 10，低于 4 按 4 显示）；省略时卡片不输出雷达/四维面板（非 Galgame 用）。
+  `original_title`、`original_title_lang`、`studio_label` 可选；`tags` 仅用于作品卡展示，不接入站点标签分类法。
 - `review_layout: top`（A/B 共用）：`layouts/partials/post/game-review-list.html` 在正文前按
-  `games` 顺序渲染卡片。只有一项时是 A 版式：桌面（≥1200）封面固定 320px 宽、按原图比例完整显示
-  （不裁切），卡片高度随封面（4:3 约 240px；更宽的横图会在图片下方留一条卡片底色），右侧是标题、
-  原名/社团/发售日、标签，最右是雷达（155px）与总分竖栏，总分徽章居中放在雷达正下方；信息区字阶
+  `games` 顺序渲染卡片。只有一项时是 A 版式：桌面（≥1200）封面固定 320px 宽、填满卡片高度
+  （`object-fit: cover`，必要时裁切；卡片高度随文字区）；标题 26px；右侧是标题、
+  原名/工作室（`studio_label`，未填回落社团）/发售日、标签；字段固定标签列（48px/10），值列和标签胶囊与标题/字段标签左缘对齐；最右是雷达（155px）与总分竖栏，无 `radar` 时收窄为 128px 总分栏；信息区字阶
   与间距相应压缩。≤1199 封面通高在左（裁切填充），右侧自上而下是文字、雷达、总分。
-  **≤760 手机卡（A/B/C 统一）**：封面按原比例完整显示、贴边不裁切；标题 22px 与评分块同排并垂直居中；
-  标签/值 13px、标签列 4em，文案改为 名称/社团/发行时间；标签胶囊 11px；2×2 四维分数面板显示，雷达隐藏。
+  **≤760 手机卡（A/B/C 统一）**：封面按原比例完整显示、贴边不裁切；标题 24px 与评分块同排并垂直居中；
+  标签/值 13px、标签列 4em，文案改为 名称/工作室/发行时间；标签胶囊 11px；有 radar 时 2×2 分数面板显示，雷达隐藏。
   多项时是 B 版式：桌面双列（窄屏单列），标题横跨整卡、
   评分在右下，左列封面+紧凑雷达，右侧依次是原名、社团、发售日、标签（前三行两列对齐）；
   不加标题、不关联正文；≤760 同样切到上面的手机卡（单列、封面自然比例、面板显示）。
 - `review_layout: sections`（C 版式）：`layouts/shortcodes/game.html` 按
   `{{< game id="..." >}}` 插卡，卡片标题是 h2，section 带 `id="game-<id>"` 锚点和
   `scroll-margin-top`，首张卡前可写导语。C 卡与 A 卡共用 `game-review--feature` 布局
-  （桌面封面 320px 宽、按比例完整显示，信息与雷达压缩；≤1199 平板封面通高；≤760 与 A/B 共用同一套手机卡），
+  （桌面封面 320px 宽、填满卡片高度（裁切），信息与雷达压缩；≤1199 平板封面通高；≤760 与 A/B 共用同一套手机卡），
   标题仍是该段 h2/锚点；`.article-entry .game-review-*`
   只做文章内 h2/ul/dl 的排版中和，不要再给 C 单独写卡片网格。
 - `layouts/partials/post/game-review.html` 接收 `(dict "game" ... "page" ... "fallbackCover" ... "anchor" ...)`；
@@ -181,7 +184,7 @@
   `name_mobile` / `release_mobile` / `score_mobile` 与 `game-review-label--desktop|mobile` 双 span 切换；
   2×2 面板由 `game-review.html` 输出，桌面/平板 `display:none`，≤760 与雷达互斥。
 - 文章头图继续用 `cover`，组件用 `body:has(.game-review-article)` 加暗色遮罩；
-  作品卡里完整显示同一张封面。
+  作品卡封面填满卡片高度（`object-fit: cover`，必要时裁切），不再在图片下方留卡片底色条。
 - `layouts/partials/post/game-radar.html` 根据四项分数生成内联 SVG，不再使用雷达图片；
   标签固定在四个方向、分数紧跟标签，数据/描边用主题变量，外框只留一条低透明度菱形。
   不再单列「满分 10」注记（总分徽章已有 /10），避免右下角留白。
@@ -204,9 +207,9 @@
 ## 文章背景音乐（黑胶唱片）
 
 - 文章页右上角小唱片：`layouts/partials/post/bgm.html`，由 `layouts/partials/article.html` 引入；样式在 `static/css/custom.css` 的「文章页黑胶唱片」，脚本 `static/js/bgm-player.js`。
-- **每篇文章必须有且只有一首 BGM**（发布前检查）；新文章模板已内置 `bgm` 字段。没有 BGM 的文章不要发布。
-- 字段：`bgm: {title, artist}`；`src` 只作记录（模板按 slug 计算实际路径，不读取 `src`）。`title`/`artist` 必须填；没有 `bgm` 或 mp3 不显示唱片。
-- 音频：workspace 根目录的 mp3（文件名不限，建议 `bgm.mp3`；只认一个；**必填**）发布时复制为 `static/audio/<slug>/bgm.mp3`。模板只在它存在时渲染唱片；没有 mp3 的发布文章视为未完成，不要用 `bgm.wav` 占位。发布/提交见 `PUBLISHING.md` 第 7、9 步。
+- **默认每篇文章必须有且只有一首 BGM**（发布前检查）；新文章模板已内置 `bgm` 字段。博主明确豁免的文章（如 007：初露锋芒）可以没有 BGM，需在 workspace 的 `selected.md` 记录豁免；没有 BGM 且未获豁免的文章不要发布。
+- 字段：`bgm: {title, artist}`；`src` 只作记录（模板按 slug 计算实际路径，不读取 `src`）。`title`/`artist` 默认必须填；没有 `bgm` 或 mp3 不显示唱片。
+- 音频：workspace 根目录的 mp3（文件名不限，建议 `bgm.mp3`；只认一个；默认必填）发布时复制为 `static/audio/<slug>/bgm.mp3`。模板只在它存在时渲染唱片；没有 mp3 且未获豁免的发布文章视为未完成，不要用 `bgm.wav` 占位。发布/提交见 `PUBLISHING.md` 第 7、9 步。
 - 行为：打开文章后自动预加载（不自动播放）；空闲时唱片左侧提示「点击播放音乐」，首次点击后显示曲名/作者；点击播放/暂停（默认音量 15%）；加载、缓冲、失败都有明确状态；滚出视口后停靠（桌面右下、手机左下）。
 - 不改主题；不要改用主题自带的 APlayer/Meting（当前关闭，且依赖 PJAX）。
 

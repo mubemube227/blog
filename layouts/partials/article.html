@@ -161,6 +161,9 @@
       {{- end -}}
       {{- partial "post/category.html" . -}}
       {{- partial "post/tag.html" . -}}
+      <div class="article-footer-meta">
+        {{- partial "post/date.html" . -}}
+      </div>
     </footer>
   </div>
   {{- if in .Site.Params.mainSections .Type -}}
