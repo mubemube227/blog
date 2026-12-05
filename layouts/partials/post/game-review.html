@@ -116,7 +116,11 @@
             <span class="game-review-label game-review-label--desktop">{{ i18n "game.original_title" }}</span>
             <span class="game-review-label game-review-label--mobile">{{ i18n "game.name_mobile" }}</span>
           </dt>
-          <dd class="game-review-original" lang="{{ $originalLang }}">{{ . }}</dd>
+          {{- $originalClass := "game-review-original" -}}
+          {{- if strings.Contains (printf "%v" .) "\n" -}}
+            {{- $originalClass = printf "%s game-review-original--multiline" $originalClass -}}
+          {{- end -}}
+          <dd class="{{ $originalClass }}" lang="{{ $originalLang }}">{{ . }}</dd>
         </div>
         {{- end }}
         <div>

@@ -1026,7 +1026,7 @@ body:has(.game-review-article) #header::after {
 
 .game-review-title {
     margin: 2px 0 0;
-    color: var(--color-link);
+    color: var(--gs-ink);
     font-size: 22px;
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -1042,8 +1042,8 @@ body:has(.game-review-article) #header::after {
     min-width: 86px;
     padding: 8px 12px;
     border-radius: 12px;
-    background: var(--red-1);
-    color: var(--color-wrap);
+    background: var(--gs-score-bg);
+    color: var(--gs-score-ink);
     line-height: 1;
 }
 
@@ -1122,6 +1122,14 @@ body:has(.game-review-article) #header::after {
 .game-review-original {
     color: var(--color-default);
     font-size: 13px;
+    white-space: pre-line; /* 原名允许多行（YAML 内换行） */
+}
+
+/* 桌面作品卡：两行原名（如正篇 + FD）在 181px 值列内放不下 14px，降到 12px；仅对多行原名生效 */
+@media (min-width: 1200px) {
+    .game-review.game-review--feature .game-review-meta .game-review-original--multiline {
+        font-size: 12px;
+    }
 }
 
 .game-review-label--mobile {
@@ -1194,7 +1202,7 @@ body:has(.game-review-article) #header::after {
 /* C 版式（分段插卡）：卡片嵌在正文里，覆盖文章 h2 / ul / dl 的默认排版 */
 .article-entry .game-review-title {
     margin: 2px 0 0;
-    color: var(--color-link);
+    color: var(--gs-ink);
 }
 
 .article-entry .game-review-title::before,
@@ -1445,6 +1453,8 @@ html:root {
   --gs-sky-deep: #1b5f98;
   --gs-sky-wash: #ecf4fb;
   --gs-rim: #f2b8c6;
+  --gs-score-bg: #343b44;
+  --gs-score-ink: #f7f9fb;
   --gs-serif: "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "Songti SC", "STSong", serif;
   --gs-display: "GSDJ Serif Display", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --gs-radius: 4px;
@@ -1509,6 +1519,8 @@ html:root[data-theme="dark"] {
   --gs-sky-deep: #93ccf5;
   --gs-sky-wash: #15293e;
   --gs-rim: #c98a9c;
+  --gs-score-bg: #cbd4dd;
+  --gs-score-ink: #171c22;
   --gs-lift: 0 18px 38px -24px rgba(0, 0, 0, 0.75);
   --gs-hero-veil: linear-gradient(180deg, rgba(4, 12, 22, 0.3), rgba(4, 12, 22, 0.42));
   --gs-hero-side: radial-gradient(ellipse 44% 58% at 0% 36%, rgba(2, 8, 16, 0.36) 0%, rgba(2, 8, 16, 0.12) 50%, rgba(2, 8, 16, 0) 100%);
@@ -2208,6 +2220,18 @@ body:has(.article-inner) #logo h1 {
   .article-entry > h2,
   .article-entry > h3 {
     max-width: 46em;
+  }
+}
+
+/* 桌面正文占满内容区，与作品卡左右对齐；平板 761–1199 冻结保持 46em（2026-12-05 用户要求） */
+@media (min-width: 1200px) {
+  .article-entry > p,
+  .article-entry > ul,
+  .article-entry > ol,
+  .article-entry > blockquote,
+  .article-entry > h2,
+  .article-entry > h3 {
+    max-width: none;
   }
 }
 

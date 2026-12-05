@@ -116,8 +116,15 @@
     <picture></picture>
     <img style="position: absolute;top: 0;left: 0;width: 100%;height: 180%;z-index: -2;display: block;background: {{ $headerImage | safeCSS }};mask: linear-gradient(to top, transparent, #fff 50%);"></img>
   {{- else if $headerImage -}}
-    <picture></picture>
-    <img {{ if .Site.Params.material_theme.enable }}crossorigin="anonymous"{{ end }} fetchpriority="high" src="{{ $headerImage | relURL }}" alt="{{ .Title }}">
+    {{- $headerImagePC := .Params.banner_pc -}}
+    {{- if $headerImagePC -}}
+      <picture></picture>
+      <img class="gs-header-img gs-header-img--default" {{ if .Site.Params.material_theme.enable }}crossorigin="anonymous"{{ end }} fetchpriority="high" src="{{ $headerImage | relURL }}" alt="{{ .Title }}">
+      <img class="gs-header-img gs-header-img--pc" {{ if .Site.Params.material_theme.enable }}crossorigin="anonymous"{{ end }} fetchpriority="high" src="{{ $headerImagePC | relURL }}" alt="{{ .Title }}">
+    {{- else -}}
+      <picture></picture>
+      <img {{ if .Site.Params.material_theme.enable }}crossorigin="anonymous"{{ end }} fetchpriority="high" src="{{ $headerImage | relURL }}" alt="{{ .Title }}">
+    {{- end -}}
   {{- else if or (eq .Params.banner false) (eq .Params.cover false) -}}
     <picture></picture>
     <img style="visibility:hidden"></img>

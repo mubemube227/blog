@@ -161,6 +161,7 @@
   `radar` 可选：四项 `story`（剧情）、`character`（人设）、`music`（音乐）、`art`（美术），每项 0–10；
   雷达图以 4 分为起点绘制（中心 = 4、外圈 = 10，低于 4 按 4 显示）；省略时卡片不输出雷达/四维面板（非 Galgame 用）。
   `original_title`、`original_title_lang`、`studio_label` 可选；`tags` 仅用于作品卡展示，不接入站点标签分类法。
+  `original_title` 支持 YAML 多行（换行按行显示，如正篇 + FD）；桌面（≥1200）多行时该值自动用 12px 适配窄值列，单行原名不受影响（模板给多行原名加 `game-review-original--multiline`，样式在 `custom.css`）。
 - `review_layout: top`（A/B 共用）：`layouts/partials/post/game-review-list.html` 在正文前按
   `games` 顺序渲染卡片。只有一项时是 A 版式：桌面（≥1200）封面固定 320px 宽、填满卡片高度
   （`object-fit: cover`，必要时裁切；卡片高度随文字区）；标题 26px；右侧是标题、

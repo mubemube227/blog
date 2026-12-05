@@ -403,6 +403,19 @@ body:has(.article-inner) #header > img {
   object-position: center 28%;
 }
 
+/* 文章页可选 banner_pc：桌面（≥1200）用 PC 图，平板/手机沿用默认图 */
+@media (min-width: 1200px) {
+  #header > img.gs-header-img--default {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  #header > img.gs-header-img--pc {
+    display: none;
+  }
+}
+
 body:has(.article-inner) #header::after {
   display: block;
   content: "";
