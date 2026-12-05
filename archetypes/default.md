@@ -4,7 +4,6 @@ date: {{ .Date }}
 draft: true
 tags: []
 categories: ["游玩心得"]
-description: "一句话概括这篇文章，会显示在列表和搜索结果里。"
 ---
 
 正文从这里开始写。

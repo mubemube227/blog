@@ -4,7 +4,6 @@ date: 2026-11-24T20:30:00+08:00
 draft: true
 categories: ["Galgame"]
 cover: "/images/covers/cover-1.svg"
-description: "A 版式（单作品）样本：顶部整行作品卡、雷达评分、正文视觉图。"
 bgm:
   src: /audio/galgame-demo/bgm.wav
 toc: false

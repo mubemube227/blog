@@ -4,7 +4,6 @@ date: 2026-11-24T21:00:00+08:00
 draft: false
 categories: ["Galgame"]
 cover: "/posts/yosuga-no-sora/images/cover.webp"
-description: "缘之空 + 悠之空：瑛线与穹线游玩感受。"
 bgm:
   src: /audio/yosuga-no-sora/bgm.mp3
   title: "膝枕で過ごす放課後"

@@ -5,7 +5,6 @@ draft: false
 tags: ["博客", "建站"]
 categories: ["公告"]
 cover: "/images/covers/cover-1.svg"
-description: "博客开通的第一篇文章：这里会写什么，以及这个博客的搭建方式。"
 bgm:
   src: /audio/hello-blog/bgm.wav
 ---

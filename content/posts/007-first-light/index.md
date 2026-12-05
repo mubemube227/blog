@@ -3,7 +3,6 @@ title: "007：初露锋芒"
 date: 2026-12-04T00:00:00+08:00
 draft: false
 categories: ["游戏"]
-description: "《007：初露锋芒》通关简评：关卡与地图设计、潜行和战斗手感、子弹时间，以及剧情和配角表现。"
 cover: /posts/007-first-light/images/cover.webp
 toc: false
 review_layout: top

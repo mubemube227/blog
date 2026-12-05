@@ -35,7 +35,7 @@ D:\MDzz\AI\boke\articles\<中文名>\
 
 需要：标题、作品名、版式（A/B/C）、正文、作品数据（原名、工作室/社团、发售日、总分、雷达、标签）、BGM（mp3 + 曲名/作者；默认每篇一首，豁免除外）。
 
-分工：会话查原名 / 社团 / 发售日（官方站、VNDB 等）并填入；博主给评分、雷达、标签；`description` 由会话按正文起草，博主确认。
+分工：会话查原名 / 社团 / 发售日（官方站、VNDB 等）并填入；博主给评分、雷达、标签。
 
 完成：标题、作品、版式明确；slug 已和博主确认；BGM 曲名/作者已确认（mp3 可稍后放入，发布前补齐）；或已获明确豁免。
 
@@ -54,7 +54,7 @@ mv "content/posts/<slug>" "/d/MDzz/AI/boke/articles/<中文名>"
 
 ### 3. 写正文、补数据
 
-博主在 `workspace/index.md` 写正文；会话补事实字段、`description`、`id`，并把 C 版式的 `<!-- game: 作品名 -->` 与 `games[].id` 对齐。BGM：默认 `bgm.title` / `bgm.artist` 必须填，mp3 放 workspace 根目录（只放一个，建议 `bgm.mp3`）；豁免文章跳过。图片先不用处理。
+博主在 `workspace/index.md` 写正文；会话补事实字段、`id`，并把 C 版式的 `<!-- game: 作品名 -->` 与 `games[].id` 对齐。BGM：默认 `bgm.title` / `bgm.artist` 必须填，mp3 放 workspace 根目录（只放一个，建议 `bgm.mp3`）；豁免文章跳过。图片先不用处理。
 
 完成：正文、版式、作品数据齐全；`score` 和 `radar` 是 0–10 的数字（非 Galgame 可无 radar）；C 版式每段都有对应 id；BGM 字段已填、mp3 已就位，或已获豁免。
 
@@ -285,7 +285,7 @@ git push origin main
 ## 发布前验收清单
 
 - [ ] workspace 存在：`index.md`、`配图/`、`候选/`、`超分/`、`原图/`、`预览/`
-- [ ] `index.md`：标题、日期、分类、`description`、`draft: false`（发布时）
+- [ ] `index.md`：标题、日期、分类、`draft: false`（发布时）
 - [ ] 版式正确：A/B 用 `review_layout: top`（一项 / 多项），C 用 `review_layout: sections`
 - [ ] `games` 顺序、`id`、卡片数据齐全；C 版式每个 `id` 都有对应正文段，标记已替换
 - [ ] 每项 `cover` 路径是 `/posts/<slug>/images/...`；页面顶层 `cover` 只是头图

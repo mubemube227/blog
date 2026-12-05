@@ -3,7 +3,6 @@ title: "夜羊社Lolita系列"
 date: 2026-12-05T00:00:00+08:00
 draft: false
 categories: ["Galgame"]
-description: "夜羊社 Lolita 系列三作简评：从《相思相爱》《同居恋人》到《每日亲吻》，聊 porori 的叙事节奏、“一半”的哲学，以及小短篇为什么不烧心。"
 cover: /posts/lolita-series/images/cover.webp   # 列表卡片封面
 banner: /posts/lolita-series/images/header.webp # 默认头图（平板/手机）
 banner_pc: /posts/lolita-series/images/header-pc.webp # 仅桌面（≥1200）头图

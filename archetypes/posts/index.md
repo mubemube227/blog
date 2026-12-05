@@ -3,7 +3,6 @@ title: "【文章标题】"
 date: {{ .Date }}
 draft: true
 categories: ["Galgame"]   # 非 Galgame 改成 ["游戏"]
-description: ""
 # 背景音乐（默认必填）：每篇文章都要有一首；博主明确豁免时可整段删除。
 # 把 mp3 放在 workspace 根目录（建议命名 bgm.mp3，只放一个），发布时复制为 static/audio/<slug>/bgm.mp3。
 bgm:
@@ -47,7 +46,6 @@ workspace（唯一编辑处）：D:\MDzz\AI\boke\articles\<中文名>\
 - 图片路径先写文件名即可（如 cover.webp、01.webp），发布前我会改成 /posts/<slug>/images/...。
 - BGM 默认必填：workspace 根目录只放一个 mp3（建议 bgm.mp3）；`bgm.title` / `bgm.artist` 必须填；博主明确豁免时可整段删除。
 - date：建文件时是当天；发布时改成发布日，不要写未来日期（未来日期线上不显示）。
-- description 留空即可，我会根据正文补一句给你确认。
 -->
 
 正文从这里开始写。
