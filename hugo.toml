@@ -2,7 +2,7 @@
 # 瓜圣帝君的博客 —— 站点配置（Hugo + Reimu 主题）
 # 主题参数在 config/_default/params.yml，改样式优先看那里
 # ============================================================
-baseURL = "https://blog-7as.pages.dev/"
+baseURL = "https://revue-starlight.cv/"
 title = "瓜圣帝君的博客"
 locale = "zh-CN"
 defaultContentLanguage = "zh-CN"
