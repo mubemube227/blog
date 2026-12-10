@@ -2235,6 +2235,15 @@ body:has(.article-inner) #logo h1 {
   }
 }
 
+/* 手机端正文两端对齐，减少行尾参差；平板/桌面不受影响（2026-12-11 用户要求） */
+@media (max-width: 760px) {
+  .article-entry p,
+  .article-entry li {
+    text-align: justify;
+    text-align-last: left;
+  }
+}
+
 .article-entry > h2,
 .article-entry > h3 {
   font-family: var(--gs-serif);
