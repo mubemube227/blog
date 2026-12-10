@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://revue-starlight.cv/schemas/post.schema.json",
+  "title": "Hugo post front matter",
+  "description": "文章 front matter 的类型契约。字段说明见 archetypes/posts/index.md；发布检查见 scripts/ci/validate_content.py。",
+  "type": "object",
+  "required": ["title", "date", "draft", "categories"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "minLength": 1 },
+    "lastmod": { "type": "string" },
+    "draft": { "type": "boolean" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "cover": { "type": "string", "minLength": 1 },
+    "banner": { "type": "string" },
+    "banner_pc": { "type": "string" },
+    "toc": { "type": "boolean" },
+    "outdated": { "type": "boolean" },
+    "review_layout": { "enum": ["top", "sections"] },
+    "bgm": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "src": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "original_title": { "type": "string" },
+          "original_title_lang": { "type": "string" },
+          "studio": { "type": "string" },
+          "studio_label": { "type": "string" },
+          "release": { "type": "string" },
+          "score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "cover": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "radar": {
+            "type": "object",
+            "required": ["story", "character", "music", "art"],
+            "properties": {
+              "story": { "type": "number", "minimum": 0, "maximum": 10 },
+              "character": { "type": "number", "minimum": 0, "maximum": 10 },
+              "music": { "type": "number", "minimum": 0, "maximum": 10 },
+              "art": { "type": "number", "minimum": 0, "maximum": 10 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "game": { "type": "object" }
+  },
+  "additionalProperties": true
+}

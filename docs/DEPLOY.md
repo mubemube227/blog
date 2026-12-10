@@ -32,10 +32,10 @@
    - Build command（构建命令）：`hugo --gc --minify`
    - Build output directory（输出目录）：`public`
    - Environment variables（环境变量）加一条：`HUGO_VERSION` = `0.170.1`
-5. 点 **Save and Deploy**，等 1~3 分钟，部署成功后会得到一个地址，
-   形如 `https://blog-xxxx.pages.dev` —— 这就是你的博客网址，先打开确认能看
-6. 正式地址已提前填好：`hugo.toml` 里的 `baseURL` 已经是
-   `https://blog-7as.pages.dev/`，这一步你不用再改了
+5. 点 **Save and Deploy**，等 1~3 分钟，部署成功后会得到一个默认地址，
+   形如 `https://blog-xxxx.pages.dev` —— 先打开确认能看
+6. 正式地址已提前填好：`hugo.toml` 里的 `baseURL` 是
+   `https://revue-starlight.cv/`，这一步不用改；`https://blog-7as.pages.dev` 保留为备用地址
 
 > **关于 SCSS**：Reimu 用 SCSS，需要 Dart Sass。Cloudflare Pages 的构建镜像
 > 自带 Embedded Dart Sass（官方文档列出的版本是 1.62.1），所以默认构建命令
@@ -78,7 +78,7 @@
 - 换掉占位横幅：用 1920×600 左右的横图替换 `static/images/banner.svg`；头像在
   `static/avatar/avatar.png`（透明线稿，512×512，细灰描边），可直接替换（建议 512×512）
 - 换掉标签页图标：替换 `static/favicon.ico`（建议 16–256px 多尺寸透明 ICO；16/32 可保留 1px 描边）
-- 给每篇文章加封面：在 front matter 写 `cover: /images/xxx.webp`
+- 给每篇文章加封面：在 front matter 写 `cover: /posts/<slug>/images/cover.webp`（旧的扁平文章仍可用 `/images/...`）
 - 想要自己的域名：买 .com（约 ¥80/年）后在 Cloudflare Pages 里一键绑定
 - 图片变多了：把图片迁到 Cloudflare R2 免费图床，文章里改图片链接即可
 - 嫌国内速度不稳：整站是静态文件 + Markdown 源码，可整体搬到香港/国内托管，内容零返工

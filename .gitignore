@@ -7,3 +7,7 @@ resources/_gen/
 .tmp-*/
 scripts-tmp/
 .claude/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
